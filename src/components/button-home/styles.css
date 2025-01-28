@@ -1,0 +1,50 @@
+.button {
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    border-radius: 20px;
+    border: none;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+.parte-azul {
+    display: flex;
+    position: absolute;
+    z-index: 3;
+    width: 200px;
+    height: 60px;
+    background-color: #1B7AB1;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    border: 2px solid #000000;
+}
+
+.parte-azul:hover {
+    transition: 1s;
+    width: 201px;
+    background-image: linear-gradient(90deg, rgba(53, 162, 225, 1) 0%, rgba(178, 118, 255, 1) 100%);
+}
+
+.parte-azul:not(:hover) {
+    transition: 1s;
+    width: 200px;
+    background-color: #1B7AB1;
+}
+
+.parte-azul p {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.parte-escura {
+    position: relative;
+    top: 7px;
+    left: 7px;
+    z-index: 1;
+    width: 202px;
+    height: 60px;
+    background-color: #000000;
+    border-radius: 20px;
+}
