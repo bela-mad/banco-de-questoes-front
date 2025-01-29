@@ -1,0 +1,38 @@
+.conteudo {
+    padding: 100px 0;
+}
+
+.imagem-erro img {
+    width: 337px !important;
+    height: 252px !important;
+}
+
+.texto-erro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 520px;
+    gap: 40px;
+}
+
+.texto-erro h1 {
+    font-size: 30px;
+}
+
+.texto-erro p {
+    text-align: justify;
+    text-align-last: justify;
+    font-size: 19px;
+}
+
+.texto-erro button {
+    font-family: 'Poppins', sans-serif;
+    height: 65px;
+    width: 270px;
+    font-size: 18px;
+    font-weight: 500;
+    border-radius: 20px;
+    background-color: #FFD6BD;
+    cursor: pointer;
+}

@@ -1,17 +1,27 @@
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples"
-import imagem from "../../assets/mulher-preocupada.png"
+import imagem from "../../assets/jovens-no-computador.png"
+import { Footer } from "../../components/footer/footer"
+import { Link } from 'react-router-dom';
+import './styles.css'
 
 export const Download = () => {
     return (
-        <div>
+        <div className="download">
             <NavbarSimples />
-            <div className="imagem">
-                <img src={imagem} />
+            <h1>Obrigado por utilizar nossa plataforma!</h1>
+            <div className="conteudo-download">
+                <div className="imagem-download">
+                    <img src={ imagem } />
+                </div>
+                <div className="texto-download">
+                    <p>&emsp;&emsp;&emsp;O download da sua lista está sendo feito e em breve você poderá estudar através de um material personalizado. Caso o download não tenha sido feito, clique no botão abaixo e repita a ação. Bons estudos!</p>
+                </div>
             </div>
-            <div className="texto">
-                <h1>Opa, houve um erro!</h1>
-                <p>Encontramos um erro na solicitação que você fez, volte ao início e tente gerar a lista novamente.</p>
+            <div className="botoes">
+                <button type="button" id="button1">Faça o download novamente</button>
+                <Link to={"/"}><button type="button" id="button2">Volte para o início</button></Link>
             </div>
+            <Footer />
         </div>
     )
 }
