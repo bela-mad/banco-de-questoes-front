@@ -1,4 +1,4 @@
-import { Navbar } from "../../components/navbar"
+import { Navbar } from "../navbar/navbar"
 import Estudantes from "../../assets/estudantes-anotando.png"
 import './styles.css';
 

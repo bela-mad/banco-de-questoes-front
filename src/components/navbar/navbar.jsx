@@ -1,6 +1,6 @@
 import './styles.css';
 import logo from '../../assets/logo.png';
-import { ButtonHome } from '../button-home';
+import { ButtonHome } from '../button-home/button-home';
 import { HashLink as Link } from 'react-router-hash-link';
 
 export const Navbar = () => {
