@@ -48,7 +48,7 @@ hr {
 .menu {
     display: flex;
     flex-direction: row;
-    gap: 1px;
+    gap: 100px;
 }
 
 .info {

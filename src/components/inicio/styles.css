@@ -1,0 +1,39 @@
+.inicio {
+    background-image: url("../../assets/gradiente-fundo.png");
+    background-size: 100% 100%;
+}
+
+.conteudo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 70px;
+    padding: 35px 0px;
+}
+
+.texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+}
+
+.texto h1 {
+    width: 500px;
+    font-size: 38px;
+}
+
+.texto p {
+    font-size: 21px;
+    font-weight: 500;
+    width: 540px;
+    text-align: justify;
+    text-align-last: justify;
+}
+
+.imagem img {
+    width: 335px;
+    height: 503px;
+}

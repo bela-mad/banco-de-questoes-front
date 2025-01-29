@@ -1,0 +1,27 @@
+.sobre {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.sobre h1 {
+    font-size: 32px;
+    font-weight: 700;
+    padding: 80px 0;
+}
+
+.sobre p {
+    width: 900px;
+    text-align: justify;
+    text-align-last: justify;
+    font-size: 20px;
+    font-weight: 500;
+    padding-top: 15px;
+}
+
+.sobre img {
+    padding-top: 100px;
+    padding-bottom: 50px;
+    width: 100%;
+}

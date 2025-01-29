@@ -1,0 +1,17 @@
+.faq-container {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 90px 0 130px;
+}
+
+.faq-container h1 {
+    display: flex;
+    text-align: center;
+    color: #000000;
+    font-size: 32px;
+    padding-bottom: 50px;
+}
