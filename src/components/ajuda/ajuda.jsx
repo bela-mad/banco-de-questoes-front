@@ -4,25 +4,33 @@ import './styles.css';
 
 const data = {
   rows: [
-    {
+    { // 1
       title: "O banco de questões é gratuito?",
       content: "Sim, você pode gerar as listas gratuitamente e com a quantidade de questões desejada.",
     },
-    {
+    { // 2
       title: "Preciso me cadastrar para gerar as listas?",
       content: "Não, você pode utilizar o banco de questões sem que nenhuma informação pessoal fique salva.",
     },
-    {
-      title: "Quais os temas disponíveis para as questões?",
-      content: "Os temas abordam os assuntos de Fundamentos Matemáticos para Ciência da Computação, como Métodos de Demonstração, Indução Matemática e muitos outros.",
+    { // 3
+      title: "Quais os assuntos disponíveis para as questões?",
+      content: "No momento, os assuntos das questões envolvem a disciplina Fundamentos Matemáticos para Ciência da Computação, como Métodos de Demonstração, Indução Matemática e muitos outros.",
     },
-    {
-      title: "Posso resolver apenas questões que ainda não resolvi?",
-      content: "Não, pois elas são geradas aleatoriamente e nenhuma informação pessoal fica salva, mas é possível selecionar as que você quer que estejam na lista final.",
+    { // 4
+      title: "Posso escolher as questões que quero na lista?",
+      content: "Não, as questões são escolhidas aleatoriamente, mas é possível selecionar as que você quer excluir da lista final.",
     },
-    {
+    { // 5
       title: "Posso resolver os exercícios diretamente no site?",
-      content: "Não, você deve gerar as listas, selecionar as questões desejadas e baixá-las no formato escolhido, não sendo possível a sua resolução online."
+      content: "Não, você somente poderá gerar as listas de acordo com os assuntos escolhidos e fazer o seu download."
+    },
+    { // 6
+      title: "Existe um limite de questões por lista?",
+      content: "Sim, o limite atual é de 20 questões por lista."
+    },
+    { // 7
+      title: "O site salva as listas que eu crio?",
+      content: "Não. O site não armazena as listas criadas. Certifique-se de baixar sua lista ao final do processo."
     }
   ],
 };
@@ -47,10 +55,10 @@ const config = {
   // tabFocus: true
 };
 
-export const Ajuda = () => {
+export const Ajuda = ({ ajuda }) => {
 
   return (
-    <div className="faq-container">
+    <div className="faq-container" id="ajuda">
       <h1>Ajuda</h1>
       <Faq
         data={data}
