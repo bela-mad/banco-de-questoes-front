@@ -51,6 +51,12 @@ hr {
     gap: 100px;
 }
 
+.menu a {
+    text-decoration: none;
+    color: inherit; /* Mantém a cor do texto */
+    cursor: pointer;
+}
+
 .info {
     display: flex;
     flex-direction: column;

@@ -1,4 +1,4 @@
-navbar {
+.navbar {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -21,6 +21,12 @@ navbar {
     justify-content: center;
     align-items: center;
     gap: 50px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: inherit; /* Mantém a cor do texto */
+    cursor: pointer;
 }
 
 /*
