@@ -6,21 +6,13 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #ffffff;
     font-family: 'Poppins', sans-serif !important;
-}
-
-input {
-    font-weight: bold;
-    border: none;
-    border-radius: 5px;
-    background-color: #ffffff;
-    padding: 3px 5px;
-    box-shadow: inset , 3px 6px rgba(0, 0, 0, 0.1);
-    width: 140px;
-    height: 1.2rem;
-    margin-top: 0.5rem;
 }
 
 select {
