@@ -1,10 +1,10 @@
+/* Define o estilo base da seção */
 .como-funciona {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    /*background-image: url("../../assets/fundo-geometrico.png");
-    background-size: 100% 100%;*/
+    position: relative; /* Necessário para posicionamento dos símbolos */
 }
 
 .como-funciona h1 {
@@ -17,6 +17,42 @@
     font-size: 18px;
 }
 
+/* Estiliza os símbolos */
+.simbolo {
+    position: absolute;
+    z-index: 1;
+    width: clamp(40px, 5vw, 80px); /* Responsivo */
+    height: auto; /* Mantém a proporção */
+}
+
+/* Posições dos símbolos */
+.simbolo1 {
+    top: 5%;
+    left: 5%;
+    width: 130px;
+    height: 130px;
+}
+
+.simbolo2 {
+    top: 5%;
+    right: 5%;
+    width: 113px;
+    height: 105px;
+}
+
+.simbolo3 {
+    bottom: 5%;
+    left: 5%;
+}
+
+.simbolo4 {
+    bottom: 5%;
+    right: 5%;
+    width: 50px;
+    height: 50px;
+}
+
+/* Cards */
 .cards {
     display: flex;
     flex-direction: row;
@@ -27,7 +63,7 @@
     z-index: 6;
 }
 
-.card1 {
+.card1, .card2, .card3 {
     display: flex;
     flex-direction: row;
     text-align: center;
@@ -40,70 +76,14 @@
     padding: 35px;
     font-size: 18px;
     font-weight: 500;
+    transition: 1.5s;
 }
 
-.card1:hover {
-    transition: 1.5s;
+.card1:hover, .card2:hover, .card3:hover {
     background-image: linear-gradient(90deg, #FFD7D7 0%, #FFBA90 100%);
     margin: 0 15px;
 }
 
-.card1:not(:hover) {
-    transition: 1.5s;
-    margin: 0 0;
-    background-color: #FFEFEF;
-}
-
-.card2 {
-    display: flex;
-    flex-direction: row;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    width: 280px;
-    height: 355px;
-    background-color: #FFEFEF;
-    border-radius: 50px;
-    padding: 35px;
-    font-size: 18px;
-    font-weight: 500;
-}
-
-.card2:hover {
-    transition: 1.5s;
-    background-image: linear-gradient(90deg, #FFD7D7 0%, #FFBA90 100%);
-    margin: 0 15px;
-}
-
-.card2:not(:hover) {
-    transition: 1.5s;
-    margin: 0 0;
-    background-color: #FFEFEF;
-}
-
-.card3 {
-    display: flex;
-    flex-direction: row;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    width: 280px;
-    height: 355px;
-    background-color: #FFEFEF;
-    border-radius: 50px;
-    padding: 35px;
-    font-size: 18px;
-    font-weight: 500;
-}
-
-.card3:hover {
-    transition: 1.5s;
-    background-image: linear-gradient(90deg, #FFD7D7 0%, #FFBA90 100%);
-    margin: 0 15px;
-}
-
-.card3:not(:hover) {
-    transition: 1.5s;
-    margin: 0 0;
+.card1:not(:hover), .card2:not(:hover), .card3:not(:hover) {
     background-color: #FFEFEF;
 }
