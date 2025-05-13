@@ -4,8 +4,7 @@ import './styles.css';
 
 export const Inicio = () => {
     return (
-        <div className="inicio">
-            <Navbar />
+        <div id="inicio" className="inicio">
             <div className="conteudo">
                 <div className="texto">
                     <h1>Banco de Questões <br /> &emsp;&emsp; para Computação</h1>
