@@ -11,10 +11,15 @@ export const Download = () => {
             <h1>Obrigado por utilizar nossa plataforma!</h1>
             <div className="conteudo-download">
                 <div className="imagem-download">
-                    <img src={ imagem } />
+                    <img src={imagem} />
                 </div>
                 <div className="texto-download">
-                    <p>&emsp;&emsp;&emsp;O download da sua lista está sendo feito e em breve você poderá estudar através de um material personalizado. Caso o download não tenha sido feito, clique no botão abaixo e repita a ação. Bons estudos!</p>
+                    <p>&emsp;&emsp;&emsp;
+                        O download da sua lista está sendo feito e em breve você poderá estudar através
+                        de um material personalizado. Caso o download não tenha sido feito, clique no
+                        botão abaixo e repita a ação. Nos ajude a melhorar cada vez mais a ferramenta,
+                        responda à nossa <a href="https://forms.gle/wntbGBzSwarp9Cw56" target="_blank">
+                            pesquisa de satisfação</a>. Bons estudos!</p>
                 </div>
             </div>
             <div className="botoes">
