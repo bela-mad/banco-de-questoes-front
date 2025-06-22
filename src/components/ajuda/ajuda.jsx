@@ -1,4 +1,3 @@
-import React, { useEffect, useState } from "react";
 import Faq from "react-faq-component";
 import './styles.css';
 
@@ -49,21 +48,38 @@ const styles = {
   timingFunc: "ease"
 };
 
-const config = {
-  // animate: true,
-  // arrowIcon: "V",
-  // tabFocus: true
+const getResponsiveStyles = () => {
+  if (window.innerWidth <= 480) {
+    return {
+      ...styles,
+      rowTitleTextSize: 'medium',
+      rowContentTextSize: '15px',
+      rowContentPaddingTop: '20px',
+      rowContentPaddingBottom: '20px',
+      rowContentPaddingLeft: '15px',
+      rowContentPaddingRight: '15px',
+    };
+  }
+  if (window.innerWidth <= 768) {
+    return {
+      ...styles,
+      rowTitleTextSize: 'medium',
+      rowContentTextSize: '16px',
+      rowContentPaddingTop: '25px',
+      rowContentPaddingBottom: '25px',
+    };
+  }
+  return styles;
 };
 
-export const Ajuda = ({ ajuda }) => {
+export const Ajuda = () => {
 
   return (
     <div className="faq-container" id="ajuda">
       <h1>Ajuda</h1>
       <Faq
         data={data}
-        styles={styles}
-        config={config}
+        styles={getResponsiveStyles()}
       />
     </div>
   );
