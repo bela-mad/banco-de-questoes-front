@@ -9,12 +9,13 @@
     font-size: 32px;
     font-weight: 700;
     padding: 80px 0;
+    text-align: center;
 }
 
 .sobre p {
-    width: 900px;
+    width: 100%;
+    max-width: 900px;
     text-align: justify;
-    text-align-last: justify;
     font-size: 20px;
     font-weight: 500;
     padding-top: 15px;
@@ -24,4 +25,56 @@
     padding-top: 100px;
     padding-bottom: 50px;
     width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 992px) {
+
+    .sobre h1 {
+        font-size: 28px;
+        padding: 60px 0;
+    }
+
+    .sobre p {
+        font-size: 17px;
+        padding: 0 40px;
+    }
+
+    .sobre img {
+        padding-top: 70px;
+        padding-bottom: 40px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .sobre h1 {
+        font-size: 26px;
+        padding: 50px 0;
+    }
+
+    .sobre p {
+        font-size: 16px;
+    }
+
+    .sobre img {
+        padding-top: 50px;
+        padding-bottom: 30px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .sobre h1 {
+        font-size: 22px;
+        padding: 40px 0;
+    }
+
+    .sobre p {
+        font-size: 15px;
+    }
+
+    .sobre img {
+        padding-top: 40px;
+        padding-bottom: 20px;
+    }
 }

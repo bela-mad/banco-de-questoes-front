@@ -1,7 +1,9 @@
 .inicio {
     background-image: url("../../assets/gradiente-fundo.png");
-    background-size: 100% 100%;
-    padding-top: 70px;
+    background-size: cover;
+    background-position: center;
+    padding-top: 110px;
+    width: 100%;
 }
 
 .conteudo {
@@ -10,7 +12,7 @@
     align-items: center;
     justify-content: center;
     gap: 70px;
-    padding: 35px 0px;
+    padding: 100px 0px;
 }
 
 .texto {
@@ -22,19 +24,99 @@
 }
 
 .texto h1 {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     font-size: 38px;
 }
 
 .texto p {
     font-size: 21px;
     font-weight: 500;
-    width: 540px;
+    width: 100%;
+    max-width: 540px;
     text-align: justify;
-    text-align-last: justify;
 }
 
 .imagem img {
-    width: 335px;
-    height: 503px;
+    width: 100%;
+    max-width: 335px;
+    height: auto;
+}
+
+@media screen and (max-width: 992px) {
+    .conteudo {
+        justify-content: space-around;
+        padding: 100px 40px;
+    }
+
+    .texto {
+        gap: 60px;
+    }
+    
+    .texto h1 {
+        font-size: 30px;
+        text-align: center;
+    }
+    
+    .texto p {
+        font-size: 18px;
+    }
+    
+    .imagem img {
+        max-width: 280px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .inicio {
+        padding-top: 90px;
+    }
+    
+    .conteudo {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .texto {
+        order: 2;
+        gap: 30px;
+        align-items: center;
+    }
+    
+    .texto h1 {
+        text-align: center;
+        font-size: 28px;
+    }
+    
+    .texto p {
+        text-align: center;
+        text-align-last: center;
+        font-size: 16px;
+    }
+    
+    .imagem {
+        order: 1;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .inicio {
+        padding-top: 70px;
+    }
+    
+    .conteudo {
+        padding: 20px 15px;
+    }
+    
+    .texto h1 {
+        font-size: 24px;
+    }
+    
+    .texto p {
+        font-size: 15px;
+    }
+    
+    .imagem img {
+        max-width: 220px;
+    }
 }
