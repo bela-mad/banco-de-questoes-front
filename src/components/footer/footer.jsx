@@ -10,10 +10,10 @@ export const Footer = () => {
                 <img src={logoUesc} alt='Logo da UESC' />
             </div>
             <div className='outros'>
-                <div className='menu'>
-                    <Link smooth to="#sobre">Sobre</Link>
-                    <Link smooth to="#comoFunciona">Como funciona?</Link>
-                    <Link smooth to="#ajuda">Ajuda</Link>
+                <div className='lista'>
+                    <Link smooth to="/#sobre">Sobre</Link>
+                    <Link smooth to="/#comoFunciona">Como funciona?</Link>
+                    <Link smooth to="/#ajuda">Ajuda</Link>
                 </div>
                 <hr />
                 <div className='info'>
