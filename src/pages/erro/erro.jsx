@@ -8,7 +8,7 @@ export const Erro = () => {
     return (
         <div className="erro">
             <NavbarSimples />
-            <div className="conteudo">
+            <div className="conteudo-erro">
                 <div className="imagem-erro">
                     <img src={ imagem } />
                 </div>
