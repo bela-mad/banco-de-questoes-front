@@ -1,10 +1,10 @@
 import './styles.css';
-import logo from '../../assets/logo.png';
 import { useEffect, useState } from 'react';
+import logo from '../../assets/logoComNome.png';
 import { ButtonHome } from '../button-home/button-home';
 import { HashLink as Link } from 'react-router-hash-link';
-import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faTimes } from '@fortawesome/free-solid-svg-icons';
 
 export const Navbar = () => {
     const [isSticky, setIsSticky] = useState(false);

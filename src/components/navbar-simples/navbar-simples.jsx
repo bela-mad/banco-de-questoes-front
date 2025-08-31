@@ -1,5 +1,5 @@
 import './styles.css';
-import logo from '../../assets/logo.png';
+import logo from '../../assets/logoComNome.png';
 import { Link } from 'react-router-dom';
 
 export const NavbarSimples = () => {

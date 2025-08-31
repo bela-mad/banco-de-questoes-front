@@ -27,7 +27,7 @@
 }
 
 .logo-container img {
-    max-width: 100%;
+    width: 200px;
     height: auto;
 }
 
@@ -37,6 +37,7 @@
     flex-wrap: wrap;
     justify-content: space-around;
     align-items: center;
+    font-weight: 500;
     gap: 45px;
 }
 
@@ -59,19 +60,19 @@
 }
 
 .menu-hamburguer {
+    background-color: rgba(255, 255, 255, 0.95);
     display: none;
+    position: absolute;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
-    position: absolute;
-    top: 100%;
+    width: 320px;
+    top: 100px;
     right: 45px;
     left: auto;
-    background-color: rgba(255, 255, 255, 0.95);
+    gap: 20px;
     padding: 35px 0;
     border-radius: 10px;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    width: 45%;
     margin-top: 8px;
     z-index: 1001;
     animation: fadeIn 0.3s ease-in-out;
@@ -96,6 +97,7 @@
         opacity: 0;
         transform: translateY(-10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -110,29 +112,15 @@
 
 @media screen and (max-width: 1100px) {
     .navbar {
-        padding: 15px 20px;
-    }
-}
-
-@media screen and (max-width: 950px) {
-    .navbar {
-        padding: 15px 20px;
-    }
-}
-
-@media screen and (min-width: 901px) {
-    .navbar {
-        justify-content: space-evenly;
+        padding: 25px 20px;
     }
 }
 
 /* Uso de menu hamburguer a partir daqui */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 1050px) {
     .navbar {
-        justify-content: space-evenly;
-        align-items: center;
-        height: 97px;
-        gap: 480px;
+        justify-content: space-between;
+        padding: 25px 60px;
     }
 
     .menu {
@@ -152,14 +140,15 @@
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 900px) {
     .navbar {
-        justify-content: space-evenly;
+        justify-content: space-between;
         align-items: center;
-        gap: 400px;
-        height: 95px;
+        height: fit-content;
     }
+}
 
+@media screen and (max-width: 768px) {
     .logo-container img {
         max-height: 60px;
     }
@@ -169,44 +158,35 @@
         justify-content: space-around;
         gap: 10px;
     }
-    
+
     .menu-hamburguer {
-        width: 60%;
-        right: 20px;
+        display: flex;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .menu-hamburguer {
+        width: 300px;
+        right: 35px;
     }
 }
 
 @media screen and (max-width: 600px) {
-    .navbar {
-        justify-content: space-evenly;
-        align-items: center;
-        gap: 300px;
-        height: 90px;
-    }
-
-    .logo-container img {
-        max-height: 50px;
-    }
-
     .menu {
         width: 100%;
         justify-content: space-around;
         gap: 10px;
         padding: 0 10px;
     }
-    
+
     .menu-hamburguer {
-        width: 70%;
-        right: 15px;
+        width: 290px;
     }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 500px) {
     .navbar {
-        justify-content: space-evenly;
-        align-items: center;
-        gap: 200px;
-        height: 90px;
+        padding: 25px 35px;
     }
 
     .menu {
@@ -219,25 +199,63 @@
     .menu a {
         font-size: 14px;
     }
-    
+
     .menu-hamburguer {
         width: 80%;
         right: 10%;
         left: 10%;
     }
+
+    .logo-container img {
+        width: 170px;
+        height: auto;
+    }
 }
 
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 450px) {
     .navbar {
-        justify-content: space-evenly;
-        align-items: center;
-        gap: 100px;
-        height: 90px;
+        padding: 25px 40px;
     }
 
+    .menu {
+        width: 100%;
+        justify-content: space-around;
+        gap: 10px;
+        padding: 0 10px;
+    }
+
+    .menu a {
+        font-size: 14px;
+    }
+
+    .logo-container img {
+        width: 155px;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 400px) {
     .menu-hamburguer {
-        width: 90%;
-        right: 5%;
-        left: 5%;
+        width: 84%;
+        right: 8%;
+        left: 8%;
+    }
+
+    .logo-container img {
+        width: 150px;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 330px) {
+    .menu-hamburguer {
+        width: 80%;
+        right: 10%;
+        left: 10%;
+    }
+
+    .logo-container img {
+        width: 130px;
+        height: auto;
     }
 }
