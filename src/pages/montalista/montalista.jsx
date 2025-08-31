@@ -1,11 +1,18 @@
 import './styles.css';
 import axios from "axios";
-import { useEffect, useState } from "react";
 import { useNavigate } from 'react-router-dom';
+import { useEffect, useState, useRef } from "react";
 import { Footer } from "../../components/footer/footer";
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples";
 
 const API_URL = "http://localhost:3000";
+
+const scrollToTop = () => {
+   window.scrollTo({
+      top: 0,
+      behavior: 'instant'
+   })
+}
 
 export const MonteSuaLista = () => {
    // Dados de matéria, assunto e subassunto
@@ -25,8 +32,8 @@ export const MonteSuaLista = () => {
    // Outros filtros
    const [selected, setSelected] = useState([]); // mudar nome
    const [nomeLista, setNomeLista] = useState("");
-   const [comImagem, setQuestoesComImagens] = useState(false);
-   const [quantidadeQuestoes, setQuantidadeQuestoes] = useState(1);
+   const [semImagem, setQuestoesSemImagens] = useState(false);
+   const [quantidadeQuestoes, setQuantidadeQuestoes] = useState(0);
    const [dificuldades, setDificuldades] = useState({
       facil: false,
       medio: false,
@@ -38,7 +45,16 @@ export const MonteSuaLista = () => {
       multipla_escolha: false,
       v_ou_f: false
    });
-   const [comGabarito, setGerarComGabarito] = useState(false);
+   const [comGabarito, setGerarcomGabarito] = useState(false);
+   const [errors, setErrors] = useState({
+      assuntos: false,
+      dificuldade: false,
+      tipoQuestao: false,
+      quantidade: false,
+      formato: false
+   });
+   const [numQuestoes, setNumQuestoes] = useState(0);
+   const inputRef = useRef(null);
 
    const navigate = useNavigate();
 
@@ -50,8 +66,59 @@ export const MonteSuaLista = () => {
 
    // Função que filtra as questões de acordo com as opções selecionadas
    const handleFilterQuestions = async (event) => {
-
       event.preventDefault();
+      // Reseta os erros
+      setErrors({
+         assuntos: false,
+         dificuldade: false,
+         tipoQuestao: false,
+         quantidade: false,
+         formato: false
+      });
+
+      // Validações
+      const assuntosSelecionadosArray = [
+         ...extrairSelecionados(materiasSelecionadas),
+         ...extrairSelecionados(assuntosSelecionados),
+         ...extrairSelecionados(subassuntosSelecionados)
+      ];
+      const dificuldadesSelecionadas = extrairSelecionados(dificuldades);
+      const tiposQuestaoSelecionados = extrairSelecionados(tiposQuestao);
+
+      // Garante que a quantidade seja lida do inputRef, se existir
+      let quantidade = inputRef.current ? parseInt(inputRef.current.value, 10) : quantidadeQuestoes;
+
+      // Verificar erros
+      let temErros = false;
+
+      if (assuntosSelecionadosArray.length === 0) {
+         setErrors(prev => ({ ...prev, assuntos: true }));
+         temErros = true;
+      }
+
+      if (dificuldadesSelecionadas.length === 0) {
+         setErrors(prev => ({ ...prev, dificuldade: true }));
+         temErros = true;
+      }
+
+      if (tiposQuestaoSelecionados.length === 0) {
+         setErrors(prev => ({ ...prev, tipoQuestao: true }));
+         temErros = true;
+      }
+
+      if (!quantidade || isNaN(quantidade) || quantidade <= 0) {
+         setErrors(prev => ({ ...prev, quantidade: true }));
+         temErros = true;
+      }
+
+      if (selected.length === 0) {
+         setErrors(prev => ({ ...prev, formato: true }));
+         temErros = true;
+      }
+
+      if (temErros) {
+         return;
+      }
 
       const filtros = {
          materias: extrairSelecionados(materiasSelecionadas),
@@ -59,9 +126,9 @@ export const MonteSuaLista = () => {
          subassuntos: extrairSelecionados(subassuntosSelecionados),
          tipo_resposta: extrairSelecionados(tiposQuestao) || null,
          nivel_dificuldade: extrairSelecionados(dificuldades) || null,
-         comImagem: comImagem,
          comGabarito: comGabarito,
-         quantidade: quantidadeQuestoes
+         semImagem: semImagem,
+         quantidade: quantidade
       };
 
       try {
@@ -71,53 +138,57 @@ export const MonteSuaLista = () => {
          // Salva as informações
          localStorage.setItem('questoesFiltradas', JSON.stringify(questoesFiltradas));
          localStorage.setItem('nomeLista', nomeLista);
+         localStorage.setItem('comGabarito', comGabarito);
          localStorage.setItem('formatosSelecionados', JSON.stringify(selected));
+         localStorage.setItem('respostas', JSON.stringify(questoesFiltradas.respostas));
 
+         console.log("Quantidade de questões = ", quantidade);
          navigate('/edicao');
       } catch (error) {
          console.error("Erro ao filtrar questões: ", error);
       }
    }
 
+   const loadInitialData = async () => {
+      try {
+         const materiasResponse = await getMateriaData();
+         const materias = materiasResponse?.data || [];
+
+         for (const materia of materias) {
+            const materiaId = materia.id;
+
+            // Busca os assuntos
+            const assuntosResponse = await axios.get(`${API_URL}/materia-assunto/${materiaId}/assuntos`);
+            const assuntos = assuntosResponse.data;
+
+            setAssuntosData(prev => ({
+               ...prev,
+               [materiaId]: assuntos,
+            }));
+
+            // Para cada assunto, busca os subassuntos
+            for (const assunto of assuntos) {
+               const assuntoId = assunto.id;
+
+               const subassuntosResponse = await axios.get(`${API_URL}/assunto-subassunto/${assuntoId}/subassuntos`);
+               const subassuntos = subassuntosResponse.data;
+
+               setSubassuntosData(prev => ({
+                  ...prev,
+                  [assuntoId]: subassuntos,
+               }));
+            }
+         }
+
+         console.log("Dados iniciais carregados.");
+      } catch (error) {
+         console.error("Erro ao carregar dados iniciais:", error);
+      }
+   };
+
    // Executado quando esse componente for inicializado
    useEffect(() => {
-      const loadInitialData = async () => {
-         try {
-            const materiasResponse = await getMateriaData();
-            const materias = materiasResponse?.data || [];
-
-            for (const materia of materias) {
-               const materiaId = materia.id;
-
-               // Busca os assuntos
-               const assuntosResponse = await axios.get(`${API_URL}/materia-assunto/${materiaId}/assuntos`);
-               const assuntos = assuntosResponse.data;
-
-               setAssuntosData(prev => ({
-                  ...prev,
-                  [materiaId]: assuntos,
-               }));
-
-               // Para cada assunto, busca os subassuntos
-               for (const assunto of assuntos) {
-                  const assuntoId = assunto.id;
-
-                  const subassuntosResponse = await axios.get(`${API_URL}/assunto-subassunto/${assuntoId}/subassuntos`);
-                  const subassuntos = subassuntosResponse.data;
-
-                  setSubassuntosData(prev => ({
-                     ...prev,
-                     [assuntoId]: subassuntos,
-                  }));
-               }
-            }
-
-            console.log("Dados iniciais carregados.");
-         } catch (error) {
-            console.error("Erro ao carregar dados iniciais:", error);
-         }
-      };
-
+      scrollToTop();
       loadInitialData();
    }, []);
 
@@ -143,26 +214,6 @@ export const MonteSuaLista = () => {
          return null;
       }
    }
-
-   // Função para buscar assuntos quando uma matéria é expandida
-   const fetchAssuntosByMateria = async (materiaIndex) => {
-      try {
-         // Busca pela requisição os assuntos para cada matéria e armazena em assuntos
-         const res = await axios.get(`${API_URL}/materia-assunto/${materiaIndex}/assuntos`);
-         const assuntos = res.data;
-
-         setAssuntosData(prev => ({
-            ...prev,
-            [materiaIndex]: assuntos,
-         }));
-      } catch (error) {
-         console.error(`Erro ao buscar assuntos para matéria ${materiaIndex}:`, error);
-         setAssuntosData(prev => ({
-            ...prev,
-            [materiaIndex]: []
-         }));
-      }
-   };
 
    // Função que alterna (expande/colapsa) a matéria selecionada
    const toggleMateria = (materiaIndex) => {
@@ -363,13 +414,72 @@ export const MonteSuaLista = () => {
 
    // Função para lidar com mudanças no checkbox de questões com imagens
    const handleCheckboxChange = (e) => {
-      setQuestoesComImagens(e.target.checked);
+      setQuestoesSemImagens(e.target.checked);
    };
+
+   const handleDecrement = () => {
+      setQuantidadeQuestoes(qtd => Math.max(0, qtd - 1));
+   };
+
+   const handleIncrement = () => {
+      setQuantidadeQuestoes(qtd => Math.min(20, qtd + 1));
+   };
+
+   const countQuestions = async () => {
+      const quantidade = inputRef.current ? parseInt(inputRef.current.value) : quantidadeQuestoes;
+      const materiasSel = extrairSelecionados(materiasSelecionadas);
+      const assuntosSel = extrairSelecionados(assuntosSelecionados);
+      const subassuntosSel = extrairSelecionados(subassuntosSelecionados);
+      const tiposQuestaoSel = extrairSelecionados(tiposQuestao);
+      const dificuldadesSel = extrairSelecionados(dificuldades);
+
+      if (
+         materiasSel.length === 0 &&
+         assuntosSel.length === 0 &&
+         subassuntosSel.length === 0 &&
+         tiposQuestaoSel.length === 0 &&
+         dificuldadesSel.length === 0
+      ) {
+         setNumQuestoes(0);
+         return;
+      }
+
+      const filtros = {};
+      if (materiasSel.length > 0) filtros.materias = materiasSel;
+      if (assuntosSel.length > 0) filtros.assuntos = assuntosSel;
+      if (subassuntosSel.length > 0) filtros.subassuntos = subassuntosSel;
+      if (tiposQuestaoSel.length > 0) filtros.tipo_resposta = tiposQuestaoSel;
+      if (dificuldadesSel.length > 0) filtros.nivel_dificuldade = dificuldadesSel;
+      if (semImagem) filtros.semImagem = true;
+      filtros.quantidade = quantidade;
+
+      try {
+         const qtdQuestoes = await axios.post(`${API_URL}/questoes/contagem`, filtros);
+         setNumQuestoes(qtdQuestoes.data.total || 0);
+         console.log(qtdQuestoes.data.total);
+      } catch (error) {
+         setNumQuestoes(0);
+         console.error("Erro ao atualizar contagem: ", error);
+      }
+   };
+
+   useEffect(() => {
+      countQuestions();
+   }, [
+      dificuldades,
+      tiposQuestao,
+      materiasSelecionadas,
+      assuntosSelecionados,
+      subassuntosSelecionados,
+      semImagem,
+      quantidadeQuestoes
+   ]);
 
    return (
       <div className="monte-lista">
          <NavbarSimples />
          <div className="conteudo-geral">
+            <div className='contagem-tag'>{numQuestoes} questões encontradas</div>
             <h1>Monte sua Lista</h1>
             <div className="form">
                <label>Nome da lista</label>
@@ -380,6 +490,7 @@ export const MonteSuaLista = () => {
                />
                <div className="assuntos">
                   <label>Assuntos</label>
+                  {errors.assuntos && <span className="error-message">Selecione pelo menos um assunto</span>}
                   <div id="conteudo">
                      {materiasData && materiasData.map((materia, materiaIndex) => (
                         <div key={materiaIndex}>
@@ -391,10 +502,11 @@ export const MonteSuaLista = () => {
                               />
                               <span onClick={() => toggleMateria(materia.id)}>
                                  {materia.nome}
+                                 <span className={`material-symbols-outlined seta-icone${materiasExpandidas[materia.id] ? ' expandido' : ''}`}>chevron_right</span>
                               </span>
                            </div>
                            {materiasExpandidas[materia.id] && (
-                              <div style={{ paddingLeft: "20px" }}>
+                              <div style={{ paddingLeft: "40px" }}>
                                  {assuntosData &&
                                     Array.isArray(assuntosData[materia.id]) &&
                                     assuntosData[materia.id].length > 0 &&
@@ -408,10 +520,13 @@ export const MonteSuaLista = () => {
                                              />
                                              <span onClick={() => toggleAssunto(materia.id, assunto.id)}>
                                                 {assunto.nome}
+                                                {subassuntosData[assunto.id]?.length > 0 && (
+                                                   <span className={`material-symbols-outlined seta-icone${assuntosExpandidos[`${assunto.id}`] ? ' expandido' : ''}`}>  chevron_right</span>
+                                                )}
                                              </span>
                                           </div>
                                           {assuntosExpandidos && assuntosExpandidos[`${assunto.id}`] && (
-                                             <div style={{ paddingLeft: "20px" }}>
+                                             <div style={{ paddingLeft: "40px", fontWeight: "600" }}>
                                                 {subassuntosData &&
                                                    Array.isArray(subassuntosData[assunto.id]) &&
                                                    subassuntosData[assunto.id].length > 0 &&
@@ -438,6 +553,7 @@ export const MonteSuaLista = () => {
                </div>
                <div className="nivel-dificuldade">
                   <label>Nível de Dificuldade</label>
+                  {errors.dificuldade && <span className="error-message">Selecione pelo menos um nível de dificuldade</span>}
                   <div id="conteudo">
                      <ul>
                         <li>
@@ -469,6 +585,7 @@ export const MonteSuaLista = () => {
                </div>
                <div className="tipo-questao">
                   <label>Tipo de Questão</label>
+                  {errors.tipoQuestao && <span className="error-message">Selecione pelo menos um tipo de questão</span>}
                   <div id="conteudo">
                      <ul>
                         <li>
@@ -507,22 +624,34 @@ export const MonteSuaLista = () => {
                   </div>
                </div>
                <div className="config-adicional">
-                  <div className="config-num">
+                  <div className='qtd-questoes'>
                      <label>Quantidade de questões</label>
-                     <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        value={quantidadeQuestoes}
-                        onChange={(e) => setQuantidadeQuestoes(Math.max(1, Math.min(20, parseInt(e.target.value) || 1)))}
-                     />
+                     <p>Limite de 20 questões por lista</p>
+                     <div className="number-input">
+                        <div className="input-number">
+                           <input
+                              type="number"
+                              value={quantidadeQuestoes}
+                              min={0}
+                              max={20}
+                              step={1}
+                              onChange={e => setQuantidadeQuestoes(Number(e.target.value))}
+                           />
+                        </div>
+                        <div className="buttons">
+                           <button type="button" onClick={handleDecrement}>-</button>
+                           <div className="separator" />
+                           <button type="button" onClick={handleIncrement}>+</button>
+                        </div>
+                     </div>
+                     {errors.quantidade && <span className="error-message">Selecione a quantidade de questões</span>}
                   </div>
                   <ul id="opcoes">
                      <li>
                         <input
                            type="checkbox"
                            checked={comGabarito}
-                           onChange={(e) => setGerarComGabarito(e.target.checked)}
+                           onChange={(e) => setGerarcomGabarito(e.target.checked)}
                         />
                         Gerar lista com gabarito
                      </li>
@@ -530,34 +659,35 @@ export const MonteSuaLista = () => {
                         <input
                            type="checkbox"
                            onChange={handleCheckboxChange}
-                           checked={comImagem}
-                        />{" "}
-                        Questões com imagens
-                        {comImagem && (
-                           <p className="warning">
-                              (não há garantia de que apareçam questões com imagens, pois são
-                              escolhidas aleatoriamente)
-                           </p>
-                        )}
+                           checked={semImagem}
+                        />
+                        Não quero questões com imagens
                      </li>
                   </ul>
                </div>
                <div className="formato-lista">
-                  <p>Escolha o formato em que a lista será gerada</p>
-                  <button
-                     type="button"
-                     className={`button ${selected.includes('.pdf') ? 'selected' : ''}`}
-                     onClick={() => handleFormatClick('.pdf')}
-                  >
-                     .pdf
-                  </button>
-                  <button
-                     type="button"
-                     className={`button ${selected.includes('.docx') ? 'selected' : ''}`}
-                     onClick={() => handleFormatClick('.docx')}
-                  >
-                     .docx
-                  </button>
+                  <div className='texto-formato-lista'>
+                     <p>Escolha o formato em que a lista será gerada</p>
+                     <p>(Em breve, estará disponível em .docx)</p>
+                     {errors.formato && <span className="error-message">Selecione pelo menos um formato de arquivo</span>}
+                  </div>
+                  <div className='itens-formato-lista'>
+                     <button
+                        type="button"
+                        className={`button ${selected.includes('.pdf') ? 'selected' : ''}`}
+                        onClick={() => handleFormatClick('.pdf')}
+                     >
+                        .pdf
+                     </button>
+                     <button
+                        type="button"
+                        className={`button ${selected.includes('.docx') ? 'selected' : ''}`}
+                        onClick={() => handleFormatClick('.docx')}
+                        disabled
+                     >
+                        .docx
+                     </button>
+                  </div>
                </div>
                <button
                   type="submit"
