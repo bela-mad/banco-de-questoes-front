@@ -6,10 +6,10 @@ footer {
     align-items: center;
     background-color: #E5996A;
     width: 100%;
-    position: relative;
     height: auto;
     min-height: 100% !important;
-    gap: 100px;
+    position: relative;
+    gap: 90px;
     padding: 35px 0px;
 }
 
@@ -37,16 +37,16 @@ hr {
     display: flex;
     flex-direction: column;
     gap: 25px;
-    width: 100%;
+    width: 70%;
     max-width: 760px;
 }
 
 .lista {
     display: flex;
     flex-direction: row;
-    gap: 100px;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 100px;
 }
 
 .lista a {
@@ -61,22 +61,21 @@ hr {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 20px;
     text-align: center;
+    gap: 20px;
 }
 
-.info #dev{
+.info #dev {
     font-size: 15px;
     color: #3E3E3E;
 }
 
-/* Media queries para responsividade */
 @media screen and (max-width: 992px) {
     footer {
         gap: 60px;
         padding: 30px 15px;
     }
-    
+
     .lista {
         gap: 60px;
     }
@@ -87,15 +86,19 @@ hr {
         flex-direction: column;
         gap: 40px;
     }
-    
+
     .realizacao {
         width: 100%;
     }
-    
+
     .lista {
         gap: 30px;
     }
-    
+
+    .outros {
+        width: 90%;
+    }
+
     hr {
         max-width: 100%;
     }
@@ -105,17 +108,17 @@ hr {
     footer {
         padding: 25px 10px;
     }
-    
+
     .lista {
         flex-direction: column;
         gap: 15px;
         align-items: center;
     }
-    
+
     .info p {
         font-size: 14px;
     }
-    
+
     .info #dev {
         font-size: 12px;
     }
