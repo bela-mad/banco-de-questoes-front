@@ -1,3 +1,42 @@
+.erroOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 150px;
+    z-index: 999;
+}
+
+.erroPopUp {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    border-radius: 15px;
+    text-align: center;
+    align-items: center;
+    gap: 30px;
+    padding: 40px 40px;
+    cursor: pointer;
+    font-size: 17px;
+    z-index: 1000;
+}
+
+#closeErrorButton {
+    background-color: #E5996A;
+    width: 100px;
+    font-size: 17px;
+    border-radius: 7px;
+    padding: 8px 5px;
+    border: none;
+}
+
 .download h1 {
     text-align: center;
     padding: 80px 0;
@@ -18,110 +57,208 @@
     height: auto;
 }
 
-.texto-download {
-    width: 100%;
+.conteudo-download p {
+    width: 80%;
     max-width: 530px;
     font-size: 20px;
     font-weight: 400;
     text-align: justify;
-    text-align-last: justify;
+    text-indent: 2.5em;
 }
 
-.botoes {
+.botoes-download {
     display: flex;
-    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     padding: 70px 0;
     gap: 60px;
 }
 
-.botoes button {
-    font-family: 'Poppins', sans-serif;
+.botoes-download button {
+    flex: 1;
+    min-width: 150px;
+    max-width: 260px;
     height: 65px;
-    width: 270px;
     font-size: 18px;
     font-weight: 500;
-    border-radius: 20px;
-    background-color: #FFD6BD;
+    border: none;
+    box-shadow: 3px 3px 3px #a5a5a5;
+    border-radius: 15px;
     cursor: pointer;
+    padding: 0 20px;
 }
 
-.botoes #button1 {
-    background-color: #E5996A !important;
-    width: 300px !important;
+#button1 {
+    background-color: #E5996A;
 }
 
-/* Media queries para responsividade */
-@media screen and (max-width: 992px) {
+#button2 {
+    background-color: #FFD6BD;
+}
+
+@media screen and (max-width: 1040px) {
     .download h1 {
         font-size: 26px;
-        padding: 50px 15px;
+        padding: 70px 15px 50px;
     }
-    
-    .texto-download {
+
+    .conteudo-download {
+        padding: 0 60px;
+        gap: 40px;
+    }
+
+    .conteudo-download p {
         font-size: 18px;
     }
-    
-    .botoes {
+
+    .botoes-download {
         gap: 30px;
     }
-    
-    .botoes button {
-        width: 230px;
+
+    .botoes-download button {
         font-size: 16px;
     }
-    
-    .botoes #button1 {
-        width: 260px !important;
+
+    .imagem-download img {
+        width: 300px;
+        height: auto;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .conteudo-download {
+        gap: 30px;
+    }
+
+    .imagem-download img {
+        width: 280px;
+        height: 210px;
+    }
+
+    .conteudo-download p {
+        width: 45%;
+        font-size: 17px;
     }
 }
 
 @media screen and (max-width: 768px) {
     .conteudo-download {
         flex-direction: column;
-        gap: 30px;
+        text-align: center;
     }
-    
+
     .imagem-download {
         order: 1;
     }
-    
-    .texto-download {
+
+    .conteudo-download p {
         order: 2;
         text-align: center;
-        text-align-last: center;
+        text-indent: 0;
+        width: 80%;
     }
-    
-    .botoes {
-        flex-direction: column;
+
+    .botoes-download {
         align-items: center;
-        gap: 20px;
-        padding: 40px 20px;
+        gap: 30px;
+        padding: 40px 0;
     }
-    
-    .botoes button {
-        width: 100%;
-        max-width: 300px;
+
+    .botoes-download button {
+        height: fit-content;
+        padding: 15px 12px;
+        align-items: center;
     }
-    
-    .botoes #button1 {
-        width: 100% !important;
-        max-width: 300px !important;
+}
+
+@media screen and (max-width: 700px) {
+    .download h1 {
+        font-size: 23px;
+    }
+
+    .conteudo-download p {
+        font-size: 16px;
+    }
+
+    .botoes-download {
+        padding: 50px 0;
+    }
+
+    .botoes-download button {
+        font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 630px) {
+    .download h1 {
+        font-size: 22px;
+    }
+
+    .botoes-download {
+        padding: 50px 0;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .download h1 {
+        font-size: 20px;
+    }
+
+    .imagem-download img {
+        width: 240px;
+        height: auto;
+    }
+
+    .botoes-download {
+        padding: 50px 0;
+    }
+}
+
+@media screen and (max-width: 545px) {
+    .download h1 {
+        font-size: 18px;
+    }
+
+    .imagem-download img {
+        width: 230px;
+        height: auto;
+    }
+
+    .botoes-download {
+        padding: 50px 50px;
+    }
+
+    .botoes-download button {
+        font-size: 14px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .botoes-download {
+        padding: 50px 60px;
+    }
+
+    .botoes-download button {
+        font-size: 14px;
     }
 }
 
 @media screen and (max-width: 480px) {
     .download h1 {
-        font-size: 22px;
         padding: 40px 10px;
     }
-    
-    .texto-download {
-        font-size: 16px;
+
+    .conteudo-download p {
+        width: fit-content;
     }
-    
-    .botoes button {
-        height: 55px;
+
+    .botoes-download button {
         font-size: 15px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .conteudo-download {
+        padding: 0 50px;
     }
 }
