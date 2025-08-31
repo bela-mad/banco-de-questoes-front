@@ -13,12 +13,13 @@
 }
 
 .sobre p {
-    width: 100%;
+    width: 80%;
     max-width: 900px;
     text-align: justify;
     font-size: 20px;
     font-weight: 500;
     padding-top: 15px;
+    text-indent: 3em;
 }
 
 .sobre img {
@@ -29,7 +30,6 @@
 }
 
 @media screen and (max-width: 992px) {
-
     .sobre h1 {
         font-size: 28px;
         padding: 60px 0;
@@ -37,7 +37,7 @@
 
     .sobre p {
         font-size: 17px;
-        padding: 0 40px;
+        padding: 15px 0;
     }
 
     .sobre img {
@@ -62,8 +62,24 @@
     }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 530px) {
+    .sobre h1 {
+        font-size: 22px;
+        padding: 40px 0;
+    }
 
+    .sobre p {
+        font-size: 16px;
+        width: 75%;
+    }
+
+    .sobre img {
+        padding-top: 40px;
+        padding-bottom: 20px;
+    }
+}
+
+@media screen and (max-width: 400px) {
     .sobre h1 {
         font-size: 22px;
         padding: 40px 0;
