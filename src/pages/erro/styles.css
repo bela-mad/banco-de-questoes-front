@@ -1,10 +1,14 @@
 .conteudo-erro {
-    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 100px 60px;
 }
 
 .imagem-erro img {
-    width: 337px !important;
-    height: 252px !important;
+    width: 337px;
+    height: auto;
 }
 
 .texto-erro {
@@ -12,7 +16,7 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    width: 520px;
+    width: 55%;
     gap: 40px;
 }
 
@@ -22,17 +26,89 @@
 
 .texto-erro p {
     text-align: justify;
-    text-align-last: justify;
     font-size: 19px;
+    text-indent: 2.5em;
 }
 
 .texto-erro button {
-    font-family: 'Poppins', sans-serif;
-    height: 65px;
-    width: 270px;
+    height: 55px;
+    width: 250px;
     font-size: 18px;
     font-weight: 500;
-    border-radius: 20px;
+    border: none;
+    box-shadow: 3px 3px 3px #a5a5a5;
+    border-radius: 15px;
     background-color: #FFD6BD;
     cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .texto-erro h1 {
+        font-size: 27px;
+    }
+
+    .texto-erro p {
+        font-size: 17px;
+    }
+
+    .texto-erro button {
+        width: 230px;
+        font-size: 17px;
+    }
+
+    .imagem-erro img {
+        width: 290px;
+        height: 218px;
+    }
+}
+
+@media (max-width: 750px) {
+    .conteudo-erro {
+        display: flex;
+        flex-direction: column;
+        padding: 80px 60px;
+    }
+
+    .texto-erro {
+        gap: 30px;
+        width: 80%;
+    }
+
+    .texto-erro h1 {
+        text-align: center;
+        font-size: 25px;
+    }
+
+    .texto-erro p {
+        text-align: center;
+        text-indent: 0;
+        font-size: 16px;
+    }
+
+    .texto-erro button {
+        width: 230px;
+        font-size: 16px;
+    }
+
+    .imagem-erro img {
+        width: 270px;
+        height: 202px;
+    }
+}
+
+@media (max-width: 450px) {
+    .conteudo-erro {
+        display: flex;
+        flex-direction: column;
+        padding: 60px 0 80px;
+    }
+
+    .texto-erro h1 {
+        font-size: 22px;
+    }
+
+    .imagem-erro img {
+        width: 240px;
+        height: auto;
+    }
 }
