@@ -1,11 +1,12 @@
 .faq-container {
-    max-width: 900px;
-    margin: auto;
     display: flex;
     flex-direction: column;
+    max-width: 900px;
+    height: auto !important;
     justify-content: center;
     align-items: center;
     padding: 90px 0 130px;
+    margin: auto;
 }
 
 .faq-container h1 {
@@ -16,11 +17,17 @@
     padding-bottom: 50px;
 }
 
+@media screen and (max-width: 1050px) {
+    .faq-container {
+        padding: 70px 40px 100px;
+    }
+}
+
 @media screen and (max-width: 992px) {
     .faq-container {
         padding: 70px 40px 100px;
     }
-    
+
     .faq-container h1 {
         font-size: 28px;
         padding-bottom: 40px;
@@ -31,19 +38,18 @@
     .faq-container {
         padding: 50px 40px 80px;
     }
-    
+
     .faq-container h1 {
         font-size: 26px;
         padding-bottom: 30px;
     }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 468px) {
     .faq-container {
-        padding: 40px 25px 70px;
-        font-size: 15px;
+        padding: 40px 42px 70px;
     }
-    
+
     .faq-container h1 {
         font-size: 22px;
         padding-bottom: 25px;

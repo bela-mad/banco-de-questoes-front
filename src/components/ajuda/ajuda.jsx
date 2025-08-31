@@ -1,5 +1,6 @@
 import Faq from "react-faq-component";
 import './styles.css';
+import { useEffect, useState } from "react";
 
 const data = {
   rows: [
@@ -13,7 +14,7 @@ const data = {
     },
     { // 3
       title: "Quais os assuntos disponíveis para as questões?",
-      content: "No momento, os assuntos das questões envolvem a disciplina Fundamentos Matemáticos para Ciência da Computação, como Métodos de Demonstração, Indução Matemática e muitos outros.",
+      content: "Os assuntos disponíveis fazem parte de diversas disciplinas do curso de Ciência da Computação da UESC.",
     },
     { // 4
       title: "Posso escolher as questões que quero na lista?",
@@ -21,7 +22,7 @@ const data = {
     },
     { // 5
       title: "Posso resolver os exercícios diretamente no site?",
-      content: "Não, você somente poderá gerar as listas de acordo com os assuntos escolhidos e fazer o seu download."
+      content: "Não, você só poderá gerar as listas de acordo com os assuntos escolhidos e fazer o seu download."
     },
     { // 6
       title: "Existe um limite de questões por lista?",
@@ -48,38 +49,49 @@ const styles = {
   timingFunc: "ease"
 };
 
-const getResponsiveStyles = () => {
-  if (window.innerWidth <= 480) {
-    return {
-      ...styles,
-      rowTitleTextSize: 'medium',
-      rowContentTextSize: '15px',
-      rowContentPaddingTop: '20px',
-      rowContentPaddingBottom: '20px',
-      rowContentPaddingLeft: '15px',
-      rowContentPaddingRight: '15px',
-    };
-  }
-  if (window.innerWidth <= 768) {
-    return {
-      ...styles,
-      rowTitleTextSize: 'medium',
-      rowContentTextSize: '16px',
-      rowContentPaddingTop: '25px',
-      rowContentPaddingBottom: '25px',
-    };
-  }
-  return styles;
-};
-
 export const Ajuda = () => {
+
+  const [responsive, setResponsive] = useState(styles);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setResponsive({ ...styles });
+      }
+      else if (window.innerWidth <= 768 && window.innerWidth > 468) {
+        setResponsive({
+          ...styles,
+          rowTitleTextSize: 'medium',
+          rowContentTextSize: '16px',
+          rowContentPaddingTop: '25px',
+          rowContentPaddingBottom: '25px',
+        });
+      }
+      else {
+        setResponsive({
+          ...styles,
+          rowTitleTextSize: 'medium',
+          rowContentTextSize: '15px',
+          rowContentPaddingTop: '25px',
+          rowContentPaddingBottom: '25px'
+        });
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <div className="faq-container" id="ajuda">
       <h1>Ajuda</h1>
       <Faq
         data={data}
-        styles={getResponsiveStyles()}
+        styles={responsive}
       />
     </div>
   );
