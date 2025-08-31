@@ -3,7 +3,6 @@
     background-size: cover;
     background-position: center;
     padding-top: 110px;
-    width: 100%;
 }
 
 .conteudo {
@@ -11,8 +10,10 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    width: 90%;
     gap: 70px;
-    padding: 100px 0px;
+    padding: 70px 0px 100px;
+    margin: auto;
 }
 
 .texto {
@@ -20,21 +21,23 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 80px;
+    gap: 70px;
 }
 
 .texto h1 {
     width: 100%;
     max-width: 500px;
     font-size: 38px;
+    text-align: center;
 }
 
 .texto p {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 500;
     width: 100%;
     max-width: 540px;
     text-align: justify;
+    text-indent: 3em;
 }
 
 .imagem img {
@@ -43,27 +46,66 @@
     height: auto;
 }
 
-@media screen and (max-width: 992px) {
+@media screen and (max-width: 1100px) {
     .conteudo {
-        justify-content: space-around;
-        padding: 100px 40px;
+        width: 80%;
+        padding: 70px 0px;
     }
 
     .texto {
         gap: 60px;
     }
-    
+
     .texto h1 {
-        font-size: 30px;
+        font-size: 36px;
         text-align: center;
     }
-    
+
     .texto p {
-        font-size: 18px;
+        font-size: 20px;
     }
-    
+}
+
+@media screen and (max-width: 1000px) {
+    .conteudo {
+        justify-content: space-around;
+        padding: 100px 0;
+    }
+
+    .texto {
+        gap: 50px;
+    }
+
+    .texto h1 {
+        font-size: 32px;
+        text-align: center;
+    }
+
+    .texto p {
+        font-size: 19px;
+    }
+
     .imagem img {
         max-width: 280px;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .conteudo {
+        padding: 90px 0;
+        gap: 60px;
+    }
+
+    .texto {
+        gap: 40px;
+    }
+
+    .texto h1 {
+        font-size: 29px;
+    }
+
+    .texto p {
+        font-size: 17px;
     }
 }
 
@@ -71,29 +113,31 @@
     .inicio {
         padding-top: 90px;
     }
-    
+
     .conteudo {
         flex-direction: column;
+        width: 75%;
+        padding: 60px 0;
         gap: 40px;
     }
-    
+
     .texto {
         order: 2;
         gap: 30px;
         align-items: center;
     }
-    
+
     .texto h1 {
         text-align: center;
         font-size: 28px;
     }
-    
+
     .texto p {
         text-align: center;
-        text-align-last: center;
         font-size: 16px;
+        text-indent: 0;
     }
-    
+
     .imagem {
         order: 1;
     }
@@ -103,19 +147,29 @@
     .inicio {
         padding-top: 70px;
     }
-    
-    .conteudo {
-        padding: 20px 15px;
-    }
-    
+
     .texto h1 {
         font-size: 24px;
     }
-    
+
+    .imagem img {
+        max-width: 220px;
+    }
+}
+
+@media screen and (max-width: 400px) {
+    .inicio {
+        padding-top: 70px;
+    }
+
+    .texto h1 {
+        font-size: 22px;
+    }
+
     .texto p {
         font-size: 15px;
     }
-    
+
     .imagem img {
         max-width: 220px;
     }
