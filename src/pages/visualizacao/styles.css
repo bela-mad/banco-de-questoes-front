@@ -1,0 +1,120 @@
+.imagem-wrapper {
+  position: relative;
+  margin: 10px 0;
+}
+
+.imagem-wrapper img {
+  display: block;
+}
+
+.imagem-wrapper img[src=""],
+.imagem-wrapper img:not([src]) {
+  display: none;
+}
+
+.imagem-wrapper::after {
+  content: "Erro ao carregar imagem";
+  display: none;
+  padding: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  text-align: center;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.imagem-wrapper img[src=""]+br::before,
+.imagem-wrapper img:not([src])+br::before {
+  content: "Erro ao carregar imagem";
+  display: block;
+  padding: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  text-align: center;
+  border-radius: 4px;
+  margin-top: 8px;
+}
+
+.visualizacao {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.visualizacao h1 {
+  font-size: 30px;
+  padding: 55px 0;
+}
+
+.visualizacao #button-visu {
+  width: 200px;
+  height: 65px;
+  font-size: 19px;
+  background-color: #E5996A;
+  border: none;
+  box-shadow: 3px 3px 3px #a5a5a5;
+  border-radius: 15px;
+  font-weight: 600;
+  margin: 60px 0 60px 0;
+  cursor: pointer;
+}
+
+.questoes {
+  display: flex;
+  flex-direction: column;
+  width: 70vw;
+  border: solid;
+  border-color: black;
+  padding: 50px 50px 25px;
+  text-align: justify;
+  font-size: 18px;
+}
+
+.questoes li {
+  display: flex;
+  align-items: flex-start;
+  padding-bottom: 25px;
+  gap: 15px;
+}
+
+.numero-questao {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.conteudos-questao {
+  display: flex;
+  flex-direction: column;
+}
+
+.conteudos-questao>*+* {
+  margin-top: 15px;
+}
+
+@media (max-width: 1200px) {
+  .questoes {
+    width: 80vw;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .visualizacao h1 {
+    font-size: 25px;
+  }
+
+  .visualizacao #button-visu {
+    width: 180px;
+    height: 55px;
+  }
+}
+
+@media (max-width: 900px) {
+  .questoes {
+    width: 75vw;
+  }
+}
