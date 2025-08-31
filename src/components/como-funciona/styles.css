@@ -1,10 +1,9 @@
-/* Define o estilo base da seção */
 .como-funciona {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    position: relative; 
+    position: relative;
     padding: 0 20px;
     overflow: hidden;
 }
@@ -21,17 +20,15 @@
     font-size: 18px;
     text-align: center;
     max-width: 900px;
+    text-indent: 3em;
     z-index: 5;
 }
 
 .simbolo {
     position: absolute;
     z-index: 1;
-    /* width: clamp(40px, 5vw, 80px); 
-    height: auto;  */
 }
 
-/* Posições dos símbolos */
 .simbolo1 {
     top: 5%;
     left: 5%;
@@ -60,19 +57,20 @@
     height: auto;
 }
 
-/* Cards */
 .cards {
     display: flex;
     flex-direction: row;
+    position: relative;
     justify-content: center;
-    flex-wrap: wrap;
+    width: 80%;
     gap: 70px;
     padding: 80px 0;
-    position: relative;
     z-index: 6;
 }
 
-.card1, .card2, .card3 {
+.card1,
+.card2,
+.card3 {
     display: flex;
     flex-direction: row;
     text-align: center;
@@ -88,66 +86,114 @@
     transition: 1.5s;
 }
 
-.card1:hover, .card2:hover, .card3:hover {
+.card1:hover,
+.card2:hover,
+.card3:hover {
     background-image: linear-gradient(90deg, #FFD7D7 0%, #FFBA90 100%);
     margin: 0 15px;
 }
 
-.card1:not(:hover), .card2:not(:hover), .card3:not(:hover) {
+.card1:not(:hover),
+.card2:not(:hover),
+.card3:not(:hover) {
     background-color: #FFEFEF;
 }
 
-@media screen and (max-width: 992px) {
+@media screen and (max-width: 1265px) {
+    .cards {
+        width: 80%;
+        gap: 30px;
+    }
+
+    .card1,
+    .card2,
+    .card3 {
+        width: 30%;
+    }
+}
+
+@media screen and (max-width: 980px) {
     .como-funciona h1 {
         font-size: 28px;
         padding: 50px 0;
     }
-    
+
     .como-funciona p {
         font-size: 16px;
     }
-    
+
     .cards {
-        gap: 50px;
-        padding: 60px 0;
+        width: 90%;
+        gap: 30px;
     }
-    
-    .card1, .card2, .card3 {
-        width: 250px;
-        height: 320px;
-        padding: 30px;
+
+    .card1,
+    .card2,
+    .card3 {
         font-size: 16px;
+        width: 220px;
     }
-    
+
     .simbolo1 {
         width: 100px;
     }
-    
+
     .simbolo2 {
         width: 90px;
     }
-    
+
     .simbolo3 {
         width: 60px;
     }
-    
+
     .simbolo4 {
         width: 40px;
     }
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 900px) {
+    .como-funciona h1 {
+        font-size: 28px;
+        padding: 50px 0;
+    }
+
+    .como-funciona p {
+        font-size: 16px;
+    }
+
+    .cards {
+        width: 90%;
+        gap: 30px;
+    }
+
+    .card1,
+    .card2,
+    .card3 {
+        font-size: 16px;
+        width: 220px;
+    }
+}
+
+@media screen and (max-width: 790px) {
     .como-funciona h1 {
         font-size: 26px;
         padding: 40px 0;
     }
-    
+
+    .como-funciona p {
+        padding: 40px 0 30px;
+        text-align: center;
+        text-indent: 0;
+    }
+
     .cards {
         gap: 30px;
         padding: 40px 0;
     }
-    
-    .card1, .card2, .card3 {
+
+    .card1,
+    .card2,
+    .card3 {
         width: 220px;
         height: 280px;
         padding: 25px;
@@ -156,27 +202,36 @@
     }
 }
 
+@media screen and (max-width: 700px) {
+    .como-funciona p {
+        width: 80%;
+    }
+}
+
 @media screen and (max-width: 480px) {
     .como-funciona {
         padding: 0 15px;
     }
-    
+
     .como-funciona h1 {
         font-size: 22px;
         padding: 30px 0;
     }
-    
+
     .como-funciona p {
         font-size: 15px;
     }
-    
+
     .cards {
         flex-direction: column;
         gap: 20px;
         padding: 30px 0;
+        align-items: center;
     }
-    
-    .card1, .card2, .card3 {
+
+    .card1,
+    .card2,
+    .card3 {
         width: 100%;
         max-width: 280px;
         height: auto;
@@ -185,8 +240,31 @@
         font-size: 14px;
         border-radius: 30px;
     }
-    
-    .simbolo1, .simbolo2, .simbolo3, .simbolo4 {
-        opacity: 0.3; /* Reduz ainda mais a opacidade em telas muito pequenas */
+
+    .simbolo1,
+    .simbolo2,
+    .simbolo3,
+    .simbolo4 {
+        opacity: 0.3;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .cards {
+        width: 70%;
+        gap: 30px;
+    }
+
+    .card1:hover,
+    .card2:hover,
+    .card3:hover {
+        background-color: #FFEFEF;
+        margin: 0;
+    }
+
+    .card1:not(:hover),
+    .card2:not(:hover),
+    .card3:not(:hover) {
+        background-color: #FFEFEF;
     }
 }
