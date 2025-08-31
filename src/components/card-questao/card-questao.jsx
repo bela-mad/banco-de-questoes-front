@@ -1,14 +1,68 @@
 import './styles.css';
-import { useState, useRef } from 'react';
 import lixeira from '../../assets/lixeira.png';
+import { useState, useRef, useEffect } from 'react';
 
 const API_URL = "http://localhost:3000";
 
-export const CardQuestao = ({ id, conteudos_questoes, respostas, onExcluir, exibirGabarito = false }) => {
+export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
     const [exibirBalao, setExibirBalao] = useState(false);
     const [balaoPosicao, setBalaoPosicao] = useState({ top: 0, left: 0 });
     const [aviso, setAviso] = useState(false);
     const buttonRef = useRef(null);
+
+    // Função que exibe (ou não) o balão para excluir uma questão da lista
+    // const toggleBalao = () => {
+    //     // Verifica se o botão já foi renderizado (evita undefined)
+    //     if (buttonRef.current) {
+    //         // Retorna um objeto com a posição desse botão lixeira
+    //         const rect = buttonRef.current.getBoundingClientRect();
+    //         // Aplica a posição do balão de acordo com top e left de rect, com
+    //         // o scroll da página (mantém a posição certa) e valores de ajuste
+    //         setBalaoPosicao({
+    //             top: rect.top + window.scrollY + 5,
+    //             left: rect.left + window.scrollX - 150,
+    //         });
+    //     }
+    //     // Troca a exibição do balão de acordo com o último estado dele
+    //     setExibirBalao(!exibirBalao);
+    // };
+
+    // Função que tenta excluir a questão
+    const confirmarExclusao = () => {
+        // Se permitir, o balão é fechado
+        if (onExcluir()) {
+            setExibirBalao(false);
+            // Se não for possível (só resta 1 questão), o balão 
+            // também é fechado, mas é exibido um aviso
+        } else {
+            setAviso(true);
+            setExibirBalao(false);
+        }
+    };
+
+    // Função que renderiza o conteúdo das questões
+    const renderConteudo = (conteudo) => {
+        if (conteudo.tipo_conteudo === 'texto') {
+            return (
+                <>
+                    <p>{conteudo.texto}</p>
+                    <br />
+                </>
+            );
+        } else if (conteudo.tipo_conteudo === 'imagem') {
+            return (
+                <>
+                    <img
+                        src={`${API_URL}/${conteudo.caminho}`}
+                        alt={conteudo.descricao || 'Imagem da questão'}
+                        style={{ display: 'flex', flexWrap: 'wrap', maxWidth: '100%', marginTop: '8px', justifyContent: 'center' }}
+                    />
+                    <br />
+                </>
+            );
+        }
+        return null;
+    };
 
     const toggleBalao = () => {
         if (buttonRef.current) {
@@ -18,58 +72,54 @@ export const CardQuestao = ({ id, conteudos_questoes, respostas, onExcluir, exib
                 left: rect.left + window.scrollX - 150,
             });
         }
+
+        // Alterna a exibição do balão
         setExibirBalao(!exibirBalao);
     };
 
-    const confirmarExclusao = () => {
-        if (onExcluir()) {
-            setExibirBalao(false);
-        } else {
-            setAviso(true);
-            setExibirBalao(false);
-        }
-    };
+    useEffect(() => {
+        if (exibirBalao) {
+            const atualizarPosicao = () => {
+                if (buttonRef.current) {
+                    const rect = buttonRef.current.getBoundingClientRect();
+                    setBalaoPosicao({
+                        top: rect.top + window.scrollY + 5,
+                        left: rect.left + window.scrollX - 150,
+                    });
+                }
+            };
 
-    const renderConteudo = (conteudo) => {
-        if (conteudo.tipo_conteudo === 'texto') {
-            return <p key={conteudo.id}>{conteudo.texto}</p>;
-        } else if (conteudo.tipo_conteudo === 'imagem') {
-            return (
-                <img
-                    key={conteudo.id}
-                    src={`${API_URL}/imagens/${conteudo.caminho}`}
-                    alt={conteudo.descricao || 'Imagem da questão'}
-                    style={{ maxWidth: '100%', marginTop: '8px' }}
-                />
-            );
+            // já calcula ao abrir
+            atualizarPosicao();
+
+            // adiciona listeners
+            window.addEventListener("resize", atualizarPosicao);
+            window.addEventListener("scroll", atualizarPosicao);
+
+            // remove listeners ao fechar
+            return () => {
+                window.removeEventListener("resize", atualizarPosicao);
+                window.removeEventListener("scroll", atualizarPosicao);
+            };
         }
-        return null;
-    };
+    }, [exibirBalao]);
 
     return (
-        <div className="card-questao">
+        <div className="card-questao" id={id ? `questao-${id}` : undefined}>
             <div className="linha1">
-                <h4>Enunciado</h4>
+                <h4 id='questoes'>Enunciado</h4>
                 <button type="button" ref={buttonRef} onClick={toggleBalao}>
                     <img src={lixeira} alt="Excluir questão" />
                 </button>
             </div>
 
-            {conteudos_questoes?.sort((a, b) => a.ordem - b.ordem).map(renderConteudo)}
-
-            {respostas?.length > 0 && (
-                <>
-                    <h4>Respostas</h4>
-                    {respostas.map((resposta, index) => (
-                        <div
-                            key={index}
-                            className={`resposta ${exibirGabarito && resposta.respostas_questoes?.correta ? 'correta' : ''}`}
-                        >
-                            {resposta.conteudos_respostas?.map(renderConteudo)}
-                        </div>
-                    ))}
-                </>
-            )}
+            {conteudos_questoes
+                ?.sort((a, b) => a.ordem - b.ordem)
+                .map((conteudo) => (
+                    <div key={conteudo.id}>
+                        {renderConteudo(conteudo)}
+                    </div>
+                ))}
 
             {exibirBalao && (
                 <div

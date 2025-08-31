@@ -1,3 +1,27 @@
+.imagem-container {
+  margin: 10px 0;
+  position: relative;
+}
+
+.imagem-container .carregando {
+  padding: 10px;
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  text-align: center;
+  margin-bottom: 10px;
+  border-radius: 4px;
+}
+
+.imagem-container .erro-imagem {
+  padding: 10px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  text-align: center;
+  border-radius: 4px;
+}
+
 .card-questao {
   display: flex;
   flex-direction: column;
@@ -11,8 +35,13 @@
   width: 940px;
 }
 
-.card-questao h4 {
-  font-size: 20px;
+.card-questao #questoes {
+  font-size: 18px;
+}
+
+.card-questao #respostas {
+  font-size: 18px;
+  padding: 20px 0;
 }
 
 .card-questao p {
@@ -73,35 +102,4 @@
 
 .botoes-confirmacao button:last-child {
   background-color: #5bc0de;
-}
-
-@media (max-width: 1000px) {
-  .card-questao {
-    width: 90vw;
-    padding: 20px;
-    margin: 30px 0;
-  }
-}
-
-@media (max-width: 600px) {
-  .card-questao {
-    min-width: 0;
-    padding: 20px;
-    margin: 15px 0;
-  }
-
-  .card-questao h4 {
-    font-size: 18px;
-  }
-
-  .card-questao p {
-    font-size: 16px;
-  }
-
-  .balao-confirmacao {
-    width: 90vw;
-    min-width: 0;
-    padding: 8px 10px;
-    font-size: 13px;
-  }
 }
