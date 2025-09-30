@@ -2,7 +2,7 @@ import './styles.css';
 import lixeira from '../../assets/lixeira.png';
 import { useState, useRef, useEffect } from 'react';
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL
 
 export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
     const [exibirBalao, setExibirBalao] = useState(false);

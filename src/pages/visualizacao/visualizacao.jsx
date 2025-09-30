@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { Footer } from "../../components/footer/footer";
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL
 
 const scrollToTop = () => {
     window.scrollTo({
