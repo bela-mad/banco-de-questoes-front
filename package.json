@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "deploy": "serve -l 3004 -s build",
+    "deploy": "serve -l 3004 -s dist",
     "lint": "eslint .",
     "preview": "vite preview"
   },
