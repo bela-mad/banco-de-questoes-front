@@ -2,7 +2,7 @@ import './styles.css';
 import lixeira from '../../assets/lixeira.png';
 import { useState, useRef, useEffect } from 'react';
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
     const [exibirBalao, setExibirBalao] = useState(false);
@@ -41,6 +41,37 @@ export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
     };
 
     // Função que renderiza o conteúdo das questões
+    const obterSrcImagemSeguro = (caminho) => {
+        if (!caminho || typeof caminho !== 'string') return "";
+
+        let path = caminho.trim().replace(/\\/g, '/');
+
+        path = path.split('?')[0].split('#')[0];
+
+        if (path.startsWith('http://') || path.startsWith('https://')) {
+            try {
+                path = new URL(path).pathname;
+            } catch {
+                return "";
+            }
+        }
+
+        if (!path.startsWith('/')) path = `/${path}`;
+        path = path.replace(/\/{2,}/g, '/');
+
+        if (!path.startsWith('/uploads/')) return "";
+        if (path.includes('..')) return "";
+
+        const lower = path.toLowerCase();
+        if (lower.includes('%2e') || lower.includes('%2f') || lower.includes('%5c')) return "";
+
+        const seg = '(?:[a-zA-Z0-9._-]|%[0-9A-Fa-f]{2})+';
+        const re = new RegExp(`^/uploads/(?:${seg}/)*${seg}$`);
+        if (!re.test(path)) return "";
+
+        return `${API_URL}${path}`;
+    };
+
     const renderConteudo = (conteudo) => {
         if (conteudo.tipo_conteudo === 'texto') {
             return (
@@ -53,7 +84,7 @@ export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
             return (
                 <>
                     <img
-                        src={`${API_URL}/${conteudo.caminho}`}
+                        src={obterSrcImagemSeguro(conteudo.caminho)}
                         alt={conteudo.descricao || 'Imagem da questão'}
                         style={{ display: 'flex', flexWrap: 'wrap', maxWidth: '100%', marginTop: '8px', justifyContent: 'center' }}
                     />

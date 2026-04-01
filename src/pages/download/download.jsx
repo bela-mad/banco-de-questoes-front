@@ -3,9 +3,10 @@ import imagem from "../../assets/jovens-no-computador.png"
 import { Footer } from "../../components/footer/footer"
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from "react";
+import { saveAs } from 'file-saver';
 import './styles.css'
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const scrollToTop = () => {
     window.scrollTo({
@@ -18,24 +19,44 @@ export const Download = () => {
 
     const [errorPopUp, setErrorPopUp] = useState(false);
 
+    const sanitizarNomeArquivo = (nome) => {
+        if (!nome) return 'arquivo_download';
+        return String(nome).replace(/[^a-zA-Z0-9.\-_]/g, '_');
+    };
+
+    const montarUrlApiSegura = (caminhoOuUrl) => {
+        if (!caminhoOuUrl) return null;
+
+        try {
+            const base = new URL(API_URL);
+            const url = new URL(caminhoOuUrl, base);
+
+            if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+            if (url.origin !== base.origin) return null;
+
+            return url;
+        } catch {
+            return null;
+        }
+    };
+
     function baixarArquivos() {
         const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
 
         Object.entries(urls).forEach(async ([formato, url]) => {
             try {
-                const response = await fetch(API_URL + url);
+                const urlFinal = montarUrlApiSegura(url);
+                if (!urlFinal) throw new Error('URL de download inválida');
+
+                const response = await fetch(urlFinal.href);
                 if (!response.ok) throw new Error('Erro ao buscar arquivo');
 
                 const blob = await response.blob();
-                const downloadUrl = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.style.display = 'none';
-                link.href = downloadUrl;
-                link.download = `${url.split('/').pop()}`;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(downloadUrl);
+
+                const nomeExtraido = urlFinal.pathname.split('/').pop();
+                const nomeSeguro = sanitizarNomeArquivo(nomeExtraido);
+
+                saveAs(blob, nomeSeguro);
             } catch (err) {
                 console.error(`Erro ao baixar arquivo ${formato}:`, err);
                 setErrorPopUp(true);

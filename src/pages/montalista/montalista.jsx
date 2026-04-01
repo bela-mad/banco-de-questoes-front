@@ -5,7 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import { Footer } from "../../components/footer/footer";
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples";
 
-const API_URL = "http://localhost:3000";
+const API_URL = import.meta.env.VITE_API_URL;
 
 const scrollToTop = () => {
    window.scrollTo({
@@ -668,7 +668,6 @@ export const MonteSuaLista = () => {
                <div className="formato-lista">
                   <div className='texto-formato-lista'>
                      <p>Escolha o formato em que a lista será gerada</p>
-                     <p>(Em breve, estará disponível em .docx)</p>
                      {errors.formato && <span className="error-message">Selecione pelo menos um formato de arquivo</span>}
                   </div>
                   <div className='itens-formato-lista'>
@@ -683,7 +682,6 @@ export const MonteSuaLista = () => {
                         type="button"
                         className={`button ${selected.includes('.docx') ? 'selected' : ''}`}
                         onClick={() => handleFormatClick('.docx')}
-                        disabled
                      >
                         .docx
                      </button>
