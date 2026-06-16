@@ -144,8 +144,8 @@ export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
                 </button>
             </div>
 
-            {conteudos_questoes
-                ?.sort((a, b) => a.ordem - b.ordem)
+            {[...(conteudos_questoes || [])]
+                .sort((a, b) => a.ordem - b.ordem)
                 .map((conteudo) => (
                     <div key={conteudo.id}>
                         {renderConteudo(conteudo)}
