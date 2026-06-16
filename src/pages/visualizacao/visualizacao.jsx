@@ -23,31 +23,32 @@ const sanitizarNomeArquivo = (nome) => {
 export const Visualizacao = () => {
     const navigate = useNavigate();
     const [questoes, setQuestoes] = useState([]);
-    const [nomeLista, setNomeLista] = useState("");
     const [formatosSelecionados, setFormatosSelecionados] = useState([]);
-    const [downloadUrl, setDownloadUrl] = useState(null);
     const [comGabarito, setComGabarito] = useState(false);
-    const [respostas, setRespostas] = useState(null);
 
     useEffect(() => {
         scrollToTop();
-        // Recuperar questões do localStorage
+
         const questoesSalvas = localStorage.getItem('questoesFiltradas');
         const formatosSalvos = localStorage.getItem('formatosSelecionados');
         const gabarito = localStorage.getItem('comGabarito');
-        const respostas = localStorage.getItem('respostas');
 
-        console.log(questoesSalvas);
-        console.log(formatosSalvos);
-        console.log(respostas);
-        console.log(gabarito);
-
-        if (questoesSalvas) {
-            setQuestoes(JSON.parse(questoesSalvas));
-            setFormatosSelecionados(formatosSalvos ? JSON.parse(formatosSalvos) : []);
-            setComGabarito(gabarito);
+        // Validação: se não houver dados ou se a string for "undefined", redireciona
+        if (!questoesSalvas || questoesSalvas === "undefined") {
+            navigate('/monte-sua-lista');
+            return;
         }
-    }, []);
+
+        try {
+            const parsedQuestoes = JSON.parse(questoesSalvas);
+            setQuestoes(parsedQuestoes);
+            setFormatosSelecionados(formatosSalvos && formatosSalvos !== "undefined" ? JSON.parse(formatosSalvos) : []);
+            setComGabarito(gabarito === 'true' || gabarito === true);
+        } catch (error) {
+            console.error("Erro ao processar JSON:", error);
+            navigate('/monte-sua-lista');
+        }
+    }, [navigate]);
 
     const montarUrlApiSegura = (caminhoOuUrl) => {
         if (!caminhoOuUrl) return null;
@@ -66,7 +67,7 @@ export const Visualizacao = () => {
     };
 
     const obterSrcImagemSeguro = (caminho) => {
-        
+
         if (!caminho || typeof caminho !== 'string') return "";
 
         let path = caminho.trim().replace(/\\/g, '/');
@@ -118,6 +119,7 @@ export const Visualizacao = () => {
 
     function baixarArquivos() {
         const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+        const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
 
         Object.entries(urls).forEach(async ([formato, url]) => {
             try {
@@ -128,8 +130,8 @@ export const Visualizacao = () => {
                 if (!response.ok) throw new Error('Erro ao buscar arquivo');
 
                 const blob = await response.blob();
-                const nomeExtraido = urlFinal.pathname.split('/').pop();
-                const nomeSeguro = sanitizarNomeArquivo(nomeExtraido);
+                const extensao = formato.replace('.', '');
+                const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${extensao}`);
 
                 saveAs(blob, nomeSeguro);
 
@@ -141,8 +143,7 @@ export const Visualizacao = () => {
 
     const handleGerarLista = async () => {
         try {
-            setDownloadUrl(null);
-            let nomeDaLista = nomeLista || localStorage.getItem('nomeLista') || "Lista de Exercicios";
+            let nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
 
             const listaData = {
                 nomeLista: nomeDaLista,
@@ -192,13 +193,12 @@ export const Visualizacao = () => {
             <div className='questoes'>
                 <ul>
                     {questoes
-                        .sort((a, b) => a.id - b.id)
                         .map((questao, idx) => (
                             <li key={questao.id ?? idx}>
                                 <span className="numero-questao">{idx + 1}.</span>
                                 <div className="conteudos-questao">
-                                    {questao.conteudos_questoes
-                                        ?.sort((a, b) => a.ordem - b.ordem)
+                                    {[...(questao.conteudos_questoes || [])]
+                                        .sort((a, b) => a.ordem - b.ordem)
                                         .map((conteudo, cidx) => (
                                             <div key={conteudo.id ?? cidx}>
                                                 {renderConteudo(conteudo)}
