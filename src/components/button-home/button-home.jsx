@@ -1,13 +1,6 @@
 import { Link } from 'react-router-dom';
 import './styles.css';
 
-const scrollToTop = () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-    })
-}
-
 export const ButtonHome = () => {
     return (
         <Link to={"/montesualista"}>
