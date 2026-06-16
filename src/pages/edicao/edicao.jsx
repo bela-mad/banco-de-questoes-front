@@ -62,7 +62,6 @@ export const Edicao = () => {
             <p id="aviso">Atenção! Nessa etapa, você só poderá excluir as questões e não adicionar novas, então tenha certeza de que realmente não quer mais as questões.</p>
             <ul className="lista-questoes">
                 {cardsInfo
-                    .sort((a, b) => a.id - b.id)
                     .map((cardInfo, idx) => (
                         <li key={cardInfo.id ?? idx}>
                             <CardQuestao
