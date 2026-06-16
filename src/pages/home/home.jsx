@@ -8,11 +8,15 @@ import { ComoFunciona } from "../../components/como-funciona/como-funciona";
 export const Home = () => {
     return (
         <>
-            <Navbar />
-            <Inicio id="inicio" />
-            <Sobre id="sobre" />
-            <ComoFunciona id="como-funciona" />
-            <Ajuda id="ajuda" />
+            <header>
+                <Navbar />
+            </header>
+            <main>
+                <Inicio id="inicio" />
+                <Sobre id="sobre" />
+                <ComoFunciona id="como-funciona" />
+                <Ajuda id="ajuda" />
+            </main>
             <Footer />
         </>
     );

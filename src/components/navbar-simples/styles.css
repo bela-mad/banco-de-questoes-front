@@ -1,4 +1,4 @@
-navbar-simples {
+nav {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -8,17 +8,17 @@ navbar-simples {
     background-color: #FFEFEF;
 }
 
-navbar-simples img {
+nav img {
     width: 217px;
     height: 60px;
 }
 
 @media screen and (max-width: 768px) {
-    navbar-simples {
+    nav {
         height: 90px;
     }
 
-    navbar-simples img {
+    nav img {
         max-height: 50px;
         width: auto;
     }
