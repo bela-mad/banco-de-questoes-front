@@ -22,7 +22,7 @@ export const Erro = () => {
             <NavbarSimples />
             <div className="conteudo-erro">
                 <div className="imagem-erro">
-                    <img src={imagem} />
+                    <img src={imagem} alt="Pessoa preocupada diante de um erro no sistema" />
                 </div>
                 <div className="texto-erro">
                     <h1>Opa, houve um erro!</h1>

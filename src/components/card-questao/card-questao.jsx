@@ -7,7 +7,6 @@ const API_URL = import.meta.env.VITE_API_URL;
 export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
     const [exibirBalao, setExibirBalao] = useState(false);
     const [balaoPosicao, setBalaoPosicao] = useState({ top: 0, left: 0 });
-    const [aviso, setAviso] = useState(false);
     const buttonRef = useRef(null);
 
     // Função que exibe (ou não) o balão para excluir uma questão da lista
@@ -29,15 +28,8 @@ export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
 
     // Função que tenta excluir a questão
     const confirmarExclusao = () => {
-        // Se permitir, o balão é fechado
-        if (onExcluir()) {
-            setExibirBalao(false);
-            // Se não for possível (só resta 1 questão), o balão 
-            // também é fechado, mas é exibido um aviso
-        } else {
-            setAviso(true);
-            setExibirBalao(false);
-        }
+        onExcluir();
+        setExibirBalao(false);
     };
 
     // Função que renderiza o conteúdo das questões
@@ -159,18 +151,12 @@ export const CardQuestao = ({ id, conteudos_questoes, onExcluir }) => {
                 >
                     <p>Tem certeza?</p>
                     <div className="botoes-confirmacao">
-                        <button onClick={confirmarExclusao}>Sim</button>
-                        <button onClick={() => setExibirBalao(false)}>Não</button>
+                        <button type="button" onClick={confirmarExclusao}>Sim</button>
+                        <button type="button" onClick={() => setExibirBalao(false)}>Não</button>
                     </div>
                 </div>
             )}
 
-            {aviso && (
-                <div className="aviso">
-                    <p>A lista deve conter pelo menos uma questão!</p>
-                    <button onClick={() => setAviso(false)}>OK</button>
-                </div>
-            )}
         </div>
     );
 };
