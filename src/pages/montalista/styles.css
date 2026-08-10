@@ -9,8 +9,21 @@
     display: block;
 }
 
+.feedback-message {
+    width: min(80%, 720px);
+    background-color: #fff7f7;
+    border: 1px solid #ffb3b3;
+    border-radius: 8px;
+    color: #8a1f1f;
+    font-size: 0.95rem;
+    margin: 0 auto 20px;
+    padding: 12px 16px;
+    text-align: center;
+}
+
 .campo-com-erro {
     border-left: 4px solid #ff4d4d;
+    border-radius: 10px;
     padding-left: 12px;
     background-color: #fff7f7;
     scroll-margin-top: 120px;
@@ -213,6 +226,21 @@ input[type='checkbox'] {
     margin: 20px 0;
 }
 
+.nivel-dificuldade #conteudo li label,
+.tipo-questao #conteudo li label,
+.fonte-questao #conteudo li label,
+.subassunto-label {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.nivel-dificuldade #conteudo,
+.tipo-questao #conteudo,
+.fonte-questao #conteudo {
+    border-radius: 10px;
+}
+
 .config-adicional {
     display: flex;
     flex-direction: row;
@@ -268,6 +296,7 @@ li {
     border: solid;
     border-width: 1.5px;
     border-color: #000000;
+    border-radius: 12px;
     padding: 25px;
     width: 100%;
     margin: 15px 0;

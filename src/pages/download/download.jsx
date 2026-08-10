@@ -4,6 +4,7 @@ import { Footer } from "../../components/footer/footer"
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from "react";
 import { saveAs } from 'file-saver';
+import axios from 'axios';
 import './styles.css'
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -18,6 +19,8 @@ const scrollToTop = () => {
 export const Download = () => {
 
     const [errorPopUp, setErrorPopUp] = useState(false);
+    const [temDownloadsSalvos, setTemDownloadsSalvos] = useState(false);
+    const [isBaixando, setIsBaixando] = useState(false);
 
     const sanitizarNomeArquivo = (nome) => {
         if (!nome) return 'arquivo_download';
@@ -40,10 +43,10 @@ export const Download = () => {
         }
     };
 
-    function baixarArquivos() {
-        const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+    async function baixarArquivosPorUrl(urls) {
+        const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
 
-        Object.entries(urls).forEach(async ([formato, url]) => {
+        await Promise.all(Object.entries(urls).map(async ([formato, url]) => {
             try {
                 const urlFinal = montarUrlApiSegura(url);
                 if (!urlFinal) throw new Error('URL de download inválida');
@@ -53,19 +56,67 @@ export const Download = () => {
 
                 const blob = await response.blob();
 
-                const nomeExtraido = urlFinal.pathname.split('/').pop();
-                const nomeSeguro = sanitizarNomeArquivo(nomeExtraido);
+                const extensao = formato.replace('.', '');
+                const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${extensao}`);
 
                 saveAs(blob, nomeSeguro);
             } catch (err) {
                 console.error(`Erro ao baixar arquivo ${formato}:`, err);
-                setErrorPopUp(true);
+                throw err;
             }
-        });
+        }));
+    }
+
+    async function baixarArquivos() {
+        if (isBaixando) return;
+
+        setErrorPopUp(false);
+        setIsBaixando(true);
+
+        try {
+            const listaSalva = JSON.parse(localStorage.getItem('ultimaListaGerada') || 'null');
+
+            if (listaSalva?.formatos?.length === 1) {
+                const formato = listaSalva.formatos[0];
+                const response = await axios.post(
+                    `${API_URL}/gera-lista`,
+                    listaSalva,
+                    { responseType: 'blob' }
+                );
+                const nomeSeguro = sanitizarNomeArquivo(`${listaSalva.nomeLista || 'Lista de Exercicios'}.${formato}`);
+                saveAs(response.data, nomeSeguro);
+                return;
+            }
+
+            if (listaSalva?.formatos?.length > 1) {
+                const response = await axios.post(`${API_URL}/gera-lista`, listaSalva);
+                const urlsGeradas = response.data?.downloadUrls || response.data;
+
+                if (!urlsGeradas || Object.keys(urlsGeradas).length === 0) {
+                    throw new Error('Links de download não encontrados');
+                }
+
+                localStorage.setItem('downloadUrls', JSON.stringify(urlsGeradas));
+                await baixarArquivosPorUrl(urlsGeradas);
+                return;
+            }
+
+            const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+            if (Object.keys(urls).length === 0) throw new Error('Download não encontrado');
+            await baixarArquivosPorUrl(urls);
+        } catch (err) {
+            console.error('Erro ao baixar os arquivos novamente:', err);
+            setErrorPopUp(true);
+        } finally {
+            setIsBaixando(false);
+        }
     }
 
     useEffect(() => {
         scrollToTop();
+        const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+        const listaSalva = JSON.parse(localStorage.getItem('ultimaListaGerada') || 'null');
+        setTemDownloadsSalvos(Object.keys(urls).length > 0 || Boolean(listaSalva?.formatos?.length));
     }, []);
 
     return (
@@ -73,10 +124,10 @@ export const Download = () => {
             <NavbarSimples />
 
             {errorPopUp && (
-                <div className="erroOverlay">
-                    <div className="erroPopUp">
-                        <p id="erroMensagem">Ocorreu um problema ao gerar o(s) arquivo(s)! Volte para o início e tente gerar a lista novamente...</p>
-                        <button id="closeErrorButton" onClick={() => setErrorPopUp(false)}>Fechar</button>
+                <div className="erroOverlay" role="presentation">
+                    <div className="erroPopUp" role="alertdialog" aria-labelledby="erroMensagem" aria-modal="true">
+                        <p id="erroMensagem">Não foi possível baixar novamente este arquivo. Volte para montar a lista e gere o arquivo outra vez.</p>
+                        <button id="closeErrorButton" type="button" onClick={() => setErrorPopUp(false)}>Fechar</button>
                     </div>
                 </div>
             )}
@@ -84,17 +135,21 @@ export const Download = () => {
             <h1>Obrigado por utilizar nossa plataforma!</h1>
             <div className="conteudo-download">
                 <div className="imagem-download">
-                    <img src={imagem} />
+                    <img src={imagem} alt="Estudantes usando computador e materiais de estudo" />
                 </div>
                 <p> O download da sua lista está sendo feito e em breve você poderá estudar através
-                    de um material personalizado. Caso o download não tenha sido feito, clique no
-                    botão abaixo e repita a ação. Nos ajude a melhorar cada vez mais a ferramenta,
-                    responda à nossa <a href="https://forms.gle/wntbGBzSwarp9Cw56" target="_blank">
+                    de um material personalizado. {temDownloadsSalvos
+                        ? 'Caso o download não tenha sido feito, clique no botão abaixo e repita a ação. '
+                        : 'Caso o download não tenha sido feito, volte para montar a lista e gere o arquivo novamente. '}
+                    Nos ajude a melhorar cada vez mais a ferramenta,
+                    responda à nossa <a href="https://forms.gle/wntbGBzSwarp9Cw56" target="_blank" rel="noreferrer">
                         pesquisa de satisfação</a>. Bons estudos! </p>
             </div>
             <div className="botoes-download">
-                <button type="button" id="button1" onClick={baixarArquivos}>Faça o download novamente</button>
-                <Link to={"/"}><button type="button" id="button2">Volte para o início</button></Link>
+                <button type="button" id="button1" onClick={baixarArquivos} disabled={!temDownloadsSalvos || isBaixando}>
+                    {isBaixando ? 'Preparando download...' : 'Faça o download novamente'}
+                </button>
+                <Link to={"/"} onClick={scrollToTop}><button type="button" id="button2">Volte para o início</button></Link>
             </div>
             <Footer />
         </div>

@@ -25,6 +25,8 @@ export const Visualizacao = () => {
     const [questoes, setQuestoes] = useState([]);
     const [formatosSelecionados, setFormatosSelecionados] = useState([]);
     const [comGabarito, setComGabarito] = useState(false);
+    const [isGerando, setIsGerando] = useState(false);
+    const [mensagemErro, setMensagemErro] = useState("");
 
     useEffect(() => {
         scrollToTop();
@@ -35,7 +37,7 @@ export const Visualizacao = () => {
 
         // Validação: se não houver dados ou se a string for "undefined", redireciona
         if (!questoesSalvas || questoesSalvas === "undefined") {
-            navigate('/monte-sua-lista');
+            navigate('/montesualista');
             return;
         }
 
@@ -46,7 +48,7 @@ export const Visualizacao = () => {
             setComGabarito(gabarito === 'true' || gabarito === true);
         } catch (error) {
             console.error("Erro ao processar JSON:", error);
-            navigate('/monte-sua-lista');
+            navigate('/montesualista');
         }
     }, [navigate]);
 
@@ -117,11 +119,11 @@ export const Visualizacao = () => {
         return null;
     };
 
-    function baixarArquivos() {
-        const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+    async function baixarArquivos(urlsParam) {
+        const urls = urlsParam || JSON.parse(localStorage.getItem('downloadUrls') || '{}');
         const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
 
-        Object.entries(urls).forEach(async ([formato, url]) => {
+        await Promise.all(Object.entries(urls).map(async ([formato, url]) => {
             try {
                 const urlFinal = montarUrlApiSegura(url);
                 if (!urlFinal) throw new Error('URL de download inválida');
@@ -137,13 +139,24 @@ export const Visualizacao = () => {
 
             } catch (err) {
                 console.error(`Erro ao baixar arquivo ${formato}:`, err);
+                throw err;
             }
-        });
+        }));
     }
 
     const handleGerarLista = async () => {
+        if (isGerando) return;
+
+        setMensagemErro("");
+        setIsGerando(true);
+
         try {
             let nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+
+            if (!questoes.length || !formatosSelecionados.length) {
+                setMensagemErro("Não há questões ou formatos suficientes para gerar a lista. Volte para montar a lista e tente novamente.");
+                return;
+            }
 
             const listaData = {
                 nomeLista: nomeDaLista,
@@ -151,6 +164,8 @@ export const Visualizacao = () => {
                 comGabarito: comGabarito,
                 formatos: formatosSelecionados.map(f => f.replace('.', ''))
             };
+
+            localStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
 
             if (listaData.formatos.length === 1) {
                 const formato = listaData.formatos[0];
@@ -163,6 +178,7 @@ export const Visualizacao = () => {
                 const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${formato}`);
 
                 saveAs(response.data, nomeSeguro);
+                localStorage.removeItem('downloadUrls');
 
                 navigate('/download');
             } else {
@@ -170,19 +186,22 @@ export const Visualizacao = () => {
                 // console.log('Resposta múltiplos formatos:', response.data);
                 if (response.data.downloadUrls) {
                     localStorage.setItem('downloadUrls', JSON.stringify(response.data.downloadUrls));
-                    baixarArquivos();
+                    await baixarArquivos(response.data.downloadUrls);
                     navigate('/download');
                 } else if (response.data && (response.data.pdf || response.data.docx)) {
                     localStorage.setItem('downloadUrls', JSON.stringify(response.data));
-                    baixarArquivos();
+                    await baixarArquivos(response.data);
                     navigate('/download');
                 } else {
                     console.error('downloadUrls não encontrado na resposta:', response.data);
-                    navigate('/download');
+                    setMensagemErro("Não foi possível receber os links de download. Tente gerar a lista novamente.");
                 }
             }
         } catch (error) {
             console.error('Erro ao gerar lista:', error);
+            setMensagemErro("Não foi possível gerar a lista. Verifique sua conexão e tente novamente.");
+        } finally {
+            setIsGerando(false);
         }
     };
 
@@ -190,6 +209,7 @@ export const Visualizacao = () => {
         <div className="visualizacao">
             <NavbarSimples />
             <h1>Lista de Questões</h1>
+            {mensagemErro && <p className="mensagem-erro" role="alert">{mensagemErro}</p>}
             <div className='questoes'>
                 <ul>
                     {questoes
@@ -213,8 +233,10 @@ export const Visualizacao = () => {
                 type='button'
                 id='button-visu'
                 onClick={handleGerarLista}
+                disabled={isGerando}
+                aria-busy={isGerando}
             >
-                Gerar lista
+                {isGerando ? 'Gerando lista...' : 'Gerar lista'}
             </button>
             <Footer />
         </div>

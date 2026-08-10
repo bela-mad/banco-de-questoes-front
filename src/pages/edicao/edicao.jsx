@@ -1,7 +1,7 @@
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples";
 import { CardQuestao } from "../../components/card-questao/card-questao";
 import { Footer } from "../../components/footer/footer";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './styles.css';
 
@@ -15,6 +15,8 @@ const scrollToTop = () => {
 export const Edicao = () => {
     const navigate = useNavigate();
     const [cardsInfo, setCardsInfo] = useState([]);
+    const [exibirToast, setExibirToast] = useState(false);
+    const questoesOriginaisRef = useRef(null);
 
     useEffect(() => {
         scrollToTop();
@@ -23,16 +25,24 @@ export const Edicao = () => {
 
         if (questoesSalvas) {
             setCardsInfo(JSON.parse(questoesSalvas));
-            console.log(questoesSalvas);
 
-            localStorage.setItem('questoesBackup', questoesSalvas);
+            const backupSalvo = localStorage.getItem('questoesBackup');
+            questoesOriginaisRef.current = backupSalvo || questoesSalvas;
         }
     }, []);
 
+    useEffect(() => {
+        if (!exibirToast) return undefined;
+
+        const timeoutId = window.setTimeout(() => setExibirToast(false), 4000);
+        return () => window.clearTimeout(timeoutId);
+    }, [exibirToast]);
+
     // Função que exclui uma questão da lista
-    const handleExcluirQuestao = async (id) => {
+    const handleExcluirQuestao = (id) => {
         // Impede exclusão se houver apenas uma questão (lista deve ter ao menos uma questão)
         if (cardsInfo.length <= 1) {
+            setExibirToast(true);
             return false;
         }
         try {
@@ -48,7 +58,7 @@ export const Edicao = () => {
 
     // Função que descarta as alterações feitas na lista
     const descartarAlteracoes = () => {
-        const backup = localStorage.getItem('questoesBackup');
+        const backup = questoesOriginaisRef.current || localStorage.getItem('questoesBackup');
         if (backup) {
             localStorage.setItem('questoesFiltradas', backup);
             setCardsInfo(JSON.parse(backup));
@@ -58,6 +68,12 @@ export const Edicao = () => {
     return (
         <div className="edicao">
             <NavbarSimples />
+            {exibirToast && (
+                <div className="toast-aviso" role="alert" aria-live="assertive">
+                    <span>A lista deve conter pelo menos uma questão!</span>
+                    <button type="button" aria-label="Fechar aviso" onClick={() => setExibirToast(false)}>×</button>
+                </div>
+            )}
             <h1>Questões</h1>
             <p id="aviso">Atenção! Nessa etapa, você só poderá excluir as questões e não adicionar novas, então tenha certeza de que realmente não quer mais as questões.</p>
             <ul className="lista-questoes">
