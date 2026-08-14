@@ -87,18 +87,17 @@ export const Visualizacao = () => {
         if (!path.startsWith('/')) path = `/${path}`;
         path = path.replace(/\/{2,}/g, '/');
 
-        if (!path.startsWith('/uploads/')) return "";
+        if (!path.startsWith('/imagens/questoes/')) return "";
         if (path.includes('..')) return "";
 
         const lower = path.toLowerCase();
         if (lower.includes('%2e') || lower.includes('%2f') || lower.includes('%5c')) return "";
 
-        const segmentoValido = '(?:[a-zA-Z0-9._-]|%[0-9A-Fa-f]{2})+';
-        const regexSeguro = new RegExp(`^/uploads/(?:${segmentoValido}/)*${segmentoValido}$`);
+        const regexSeguro = /^\/imagens\/questoes\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:png|jpe?g|gif|webp)$/i;
 
         if (!regexSeguro.test(path)) return "";
 
-        return `${API_URL}${path}`;
+        return `${API_URL.replace(/\/$/, '')}${path}`;
     };
 
     const renderConteudo = (conteudo) => {
