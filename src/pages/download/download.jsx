@@ -31,8 +31,11 @@ export const Download = () => {
         if (!caminhoOuUrl) return null;
 
         try {
-            const base = new URL(API_URL);
-            const url = new URL(caminhoOuUrl, base);
+            const base = new URL(`${API_URL.replace(/\/$/, '')}/`);
+            const valor = String(caminhoOuUrl).trim();
+            const url = /^https?:\/\//i.test(valor)
+                ? new URL(valor)
+                : new URL(valor.replace(/^\/+/, ''), base);
 
             if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
             if (url.origin !== base.origin) return null;
