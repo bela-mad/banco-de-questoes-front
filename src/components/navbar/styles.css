@@ -1,261 +1,243 @@
 .navbar {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: auto;
-    gap: 80px;
-    transition: all 0.3s ease;
-    position: fixed;
-    z-index: 1000;
-    background-color: transparent;
-    padding: 25px 20px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  gap: 80px;
+  transition: all 0.3s ease;
+  position: fixed;
+  z-index: 1000;
+  background-color: transparent;
+  padding: 25px 20px;
 }
 
 .sticky {
-    background-color: #ffdcce;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    transform: translateY(0);
-    opacity: 1;
+  background-color: #ffdcce;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .logo-container {
-    display: flex;
-    align-items: center;
-}
-
-.logo-container img {
-    width: 200px;
-    height: auto;
+  display: flex;
+  align-items: center;
 }
 
 .menu {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    align-items: center;
-    font-weight: 500;
-    gap: 45px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  font-weight: 500;
+  gap: 45px;
 }
 
 .menu a {
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-    padding: 5px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.navbar .submission-link {
+  color: #7649d5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .icon {
-    display: none;
-    cursor: pointer;
-    font-size: 22px;
-    transition: all 0.3s ease;
+  display: none;
+  cursor: pointer;
+  font-size: 22px;
+  transition: all 0.3s ease;
 }
 
 .icon:hover {
-    opacity: 0.8;
+  opacity: 0.8;
 }
 
 .menu-hamburguer {
-    background-color: rgba(255, 255, 255, 0.95);
-    display: none;
-    position: absolute;
-    flex-direction: column;
-    align-items: center;
-    width: 320px;
-    top: 100px;
-    right: 45px;
-    left: auto;
-    gap: 20px;
-    padding: 35px 0;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    margin-top: 8px;
-    z-index: 1001;
-    animation: fadeIn 0.3s ease-in-out;
+  background-color: rgba(255, 255, 255, 0.95);
+  display: none;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  width: 320px;
+  top: 100px;
+  right: 45px;
+  left: auto;
+  gap: 20px;
+  padding: 35px 0;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  margin-top: 8px;
+  z-index: 1001;
+  animation: fadeIn 0.3s ease-in-out;
 }
 
 .menu-hamburguer a {
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-    padding: 5px;
-    font-size: 16px;
-    transition: all 0.2s ease;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 5px;
+  font-size: 16px;
+  transition: all 0.2s ease;
 }
 
 .menu-hamburguer a:hover {
-    transform: scale(1.05);
+  transform: scale(1.05);
 }
 
 /* Animação para o menu hambúrguer */
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media screen and (max-width: 1200px) {
-    .menu {
-        gap: 40px;
-    }
+  .menu {
+    gap: 40px;
+  }
 }
 
 @media screen and (max-width: 1100px) {
-    .navbar {
-        padding: 25px 20px;
-    }
+  .navbar {
+    padding: 25px 20px;
+  }
 }
 
 /* Uso de menu hamburguer a partir daqui */
 @media screen and (max-width: 1050px) {
-    .navbar {
-        justify-content: space-between;
-        padding: 25px 60px;
-    }
+  .navbar {
+    justify-content: space-between;
+    padding: 25px 60px;
+  }
 
-    .menu {
-        display: none;
-    }
+  .menu {
+    display: none;
+  }
 
-    .button-container {
-        display: none;
-    }
+  .button-container {
+    display: none;
+  }
 
-    .icon {
-        display: block;
-    }
+  .icon {
+    display: block;
+  }
 
-    .menu-hamburguer {
-        display: flex;
-    }
+  .menu-hamburguer {
+    display: flex;
+  }
 }
 
 @media screen and (max-width: 900px) {
-    .navbar {
-        justify-content: space-between;
-        align-items: center;
-        height: fit-content;
-    }
+  .navbar {
+    justify-content: space-between;
+    align-items: center;
+    height: fit-content;
+  }
 }
 
 @media screen and (max-width: 768px) {
-    .logo-container img {
-        max-height: 60px;
-    }
 
-    .menu {
-        width: 100%;
-        justify-content: space-around;
-        gap: 10px;
-    }
+  .menu {
+    width: 100%;
+    justify-content: space-around;
+    gap: 10px;
+  }
 
-    .menu-hamburguer {
-        display: flex;
-    }
+  .menu-hamburguer {
+    display: flex;
+  }
 }
 
 @media screen and (max-width: 650px) {
-    .menu-hamburguer {
-        width: 300px;
-        right: 35px;
-    }
+  .menu-hamburguer {
+    width: 300px;
+    right: 35px;
+  }
 }
 
 @media screen and (max-width: 600px) {
-    .menu {
-        width: 100%;
-        justify-content: space-around;
-        gap: 10px;
-        padding: 0 10px;
-    }
+  .menu {
+    width: 100%;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 0 10px;
+  }
 
-    .menu-hamburguer {
-        width: 290px;
-    }
+  .menu-hamburguer {
+    width: 290px;
+  }
 }
 
 @media screen and (max-width: 500px) {
-    .navbar {
-        padding: 25px 35px;
-    }
+  .navbar {
+    padding: 25px 35px;
+  }
 
-    .menu {
-        width: 100%;
-        justify-content: space-around;
-        gap: 10px;
-        padding: 0 10px;
-    }
+  .menu {
+    width: 100%;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 0 10px;
+  }
 
-    .menu a {
-        font-size: 14px;
-    }
+  .menu a {
+    font-size: 14px;
+  }
 
-    .menu-hamburguer {
-        width: 80%;
-        right: 10%;
-        left: 10%;
-    }
+  .menu-hamburguer {
+    width: 80%;
+    right: 10%;
+    left: 10%;
+  }
 
-    .logo-container img {
-        width: 170px;
-        height: auto;
-    }
 }
 
 @media screen and (max-width: 450px) {
-    .navbar {
-        padding: 25px 40px;
-    }
+  .navbar {
+    padding: 25px 40px;
+  }
 
-    .menu {
-        width: 100%;
-        justify-content: space-around;
-        gap: 10px;
-        padding: 0 10px;
-    }
+  .menu {
+    width: 100%;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 0 10px;
+  }
 
-    .menu a {
-        font-size: 14px;
-    }
+  .menu a {
+    font-size: 14px;
+  }
 
-    .logo-container img {
-        width: 155px;
-        height: auto;
-    }
 }
 
 @media screen and (max-width: 400px) {
-    .menu-hamburguer {
-        width: 84%;
-        right: 8%;
-        left: 8%;
-    }
+  .menu-hamburguer {
+    width: 84%;
+    right: 8%;
+    left: 8%;
+  }
 
-    .logo-container img {
-        width: 150px;
-        height: auto;
-    }
 }
 
 @media screen and (max-width: 330px) {
-    .menu-hamburguer {
-        width: 80%;
-        right: 10%;
-        left: 10%;
-    }
+  .menu-hamburguer {
+    width: 80%;
+    right: 10%;
+    left: 10%;
+  }
 
-    .logo-container img {
-        width: 130px;
-        height: auto;
-    }
 }
