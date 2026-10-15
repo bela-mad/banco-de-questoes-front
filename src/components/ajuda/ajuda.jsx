@@ -14,7 +14,7 @@ const data = {
     },
     { // 3
       title: "Quais os assuntos disponíveis para as questões?",
-      content: "Os assuntos disponíveis fazem parte de diversas disciplinas do curso de Ciência da Computação da UESC.",
+      content: "Os assuntos disponíveis fazem parte de diversas disciplinas do curso de Ciência da Computação da Universidade Estadual de Santa Cruz.",
     },
     { // 4
       title: "Posso escolher as questões que quero na lista?",
