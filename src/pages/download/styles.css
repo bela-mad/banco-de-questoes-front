@@ -1,269 +1,276 @@
 .erroOverlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(5px);
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding-top: 150px;
-    z-index: 999;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: min(150px, 20dvh) 20px 24px;
+  overflow-y: auto;
+  z-index: 999;
 }
 
 .erroPopUp {
-    background-color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    max-width: 500px;
-    border-radius: 15px;
-    text-align: center;
-    align-items: center;
-    gap: 30px;
-    padding: 40px 40px;
-    cursor: pointer;
-    font-size: 17px;
-    z-index: 1000;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  width: min(500px, 100%);
+  flex-shrink: 0;
+  border-radius: 15px;
+  text-align: center;
+  align-items: center;
+  gap: 30px;
+  padding: 40px 40px;
+  cursor: pointer;
+  font-size: 17px;
+  z-index: 1000;
 }
 
 #closeErrorButton {
-    background-color: #E5996A;
-    width: 100px;
-    font-size: 17px;
-    border-radius: 7px;
-    padding: 8px 5px;
-    border: none;
+  background-color: #E5996A;
+  width: 100px;
+  font-size: 17px;
+  border-radius: 7px;
+  padding: 8px 5px;
+  border: none;
 }
 
 .download h1 {
-    text-align: center;
-    padding: 80px 0;
-    font-size: 30px;
+  text-align: center;
+  padding: 80px 0;
+  font-size: 26px;
 }
 
 .conteudo-download {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-    padding: 0 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  padding: 0 20px;
 }
 
 .imagem-download img {
-    max-width: 100%;
-    height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 .conteudo-download p {
-    width: 80%;
-    max-width: 530px;
-    font-size: 20px;
-    font-weight: 400;
-    text-align: justify;
-    text-indent: 2.5em;
+  width: 80%;
+  max-width: 530px;
+  font-size: 18px;
+  font-weight: 400;
+  text-align: justify;
+  text-indent: 2.5em;
 }
 
 .botoes-download {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 70px 0;
-    gap: 60px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 70px 0;
+  gap: 60px;
 }
 
 .botoes-download button {
-    flex: 1;
-    min-width: 150px;
-    max-width: 260px;
-    height: 65px;
-    font-size: 18px;
-    font-weight: 500;
-    border: none;
-    box-shadow: 3px 3px 3px #a5a5a5;
-    border-radius: 15px;
-    cursor: pointer;
-    padding: 0 20px;
+  flex: 1;
+  min-width: 150px;
+  max-width: 260px;
+  height: 65px;
+  font-size: 18px;
+  font-weight: 500;
+  border: none;
+  box-shadow: 3px 3px 3px #a5a5a5;
+  border-radius: 15px;
+  cursor: pointer;
+  padding: 0 20px;
 }
 
 .botoes-download button:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 #button1 {
-    background-color: #E5996A;
+  background-color: #E5996A;
+  flex: 0 1 220px;
+  max-width: 220px;
 }
 
 #button2 {
-    background-color: #FFD6BD;
+  background-color: #FFD6BD;
 }
 
 @media screen and (max-width: 1040px) {
-    .download h1 {
-        font-size: 26px;
-        padding: 70px 15px 50px;
-    }
+  .download h1 {
+    font-size: 24px;
+    padding: 70px 15px 50px;
+  }
 
-    .conteudo-download {
-        padding: 0 60px;
-        gap: 40px;
-    }
+  .conteudo-download {
+    padding: 0 60px;
+    gap: 40px;
+  }
 
-    .conteudo-download p {
-        font-size: 18px;
-    }
+  .conteudo-download p {
+    font-size: 17px;
+  }
 
-    .botoes-download {
-        gap: 30px;
-    }
+  .botoes-download {
+    gap: 30px;
+  }
 
-    .botoes-download button {
-        font-size: 16px;
-    }
+  .botoes-download button {
+    font-size: 16px;
+  }
 
-    .imagem-download img {
-        width: 300px;
-        height: auto;
-    }
+  .imagem-download img {
+    width: 300px;
+    height: auto;
+  }
 }
 
 @media screen and (max-width: 900px) {
-    .conteudo-download {
-        gap: 30px;
-    }
+  .conteudo-download {
+    gap: 30px;
+  }
 
-    .imagem-download img {
-        width: 280px;
-        height: 210px;
-    }
+  .imagem-download img {
+    width: 280px;
+    height: 210px;
+  }
 
-    .conteudo-download p {
-        width: 45%;
-        font-size: 17px;
-    }
+  .conteudo-download p {
+    width: 45%;
+    font-size: 16px;
+  }
 }
 
 @media screen and (max-width: 768px) {
-    .conteudo-download {
-        flex-direction: column;
-        text-align: center;
-    }
+  .conteudo-download {
+    flex-direction: column;
+    text-align: center;
+  }
 
-    .imagem-download {
-        order: 1;
-    }
+  .imagem-download {
+    order: 1;
+  }
 
-    .conteudo-download p {
-        order: 2;
-        text-align: center;
-        text-indent: 0;
-        width: 80%;
-    }
+  .conteudo-download p {
+    order: 2;
+    text-align: center;
+    text-indent: 0;
+    width: 80%;
+  }
 
-    .botoes-download {
-        align-items: center;
-        gap: 30px;
-        padding: 40px 0;
-    }
+  .botoes-download {
+    align-items: center;
+    gap: 30px;
+    padding: 40px 0;
+  }
 
-    .botoes-download button {
-        height: fit-content;
-        padding: 15px 12px;
-        align-items: center;
-    }
+  .botoes-download button {
+    height: fit-content;
+    padding: 15px 12px;
+    align-items: center;
+  }
 }
 
 @media screen and (max-width: 700px) {
-    .download h1 {
-        font-size: 23px;
-    }
+  .botoes-download button {
+    font-size: 15px;
+  }
 
-    .conteudo-download p {
-        font-size: 16px;
-    }
+  .download h1 {
+    font-size: 22px;
+  }
 
-    .botoes-download {
-        padding: 50px 0;
-    }
+  .conteudo-download p {
+    font-size: 15px;
+  }
 
-    .botoes-download button {
-        font-size: 15px;
-    }
+  .botoes-download {
+    padding: 50px 0;
+  }
+
 }
 
 @media screen and (max-width: 630px) {
-    .download h1 {
-        font-size: 22px;
-    }
+  .download h1 {
+    font-size: 22px;
+  }
 
-    .botoes-download {
-        padding: 50px 0;
-    }
+  .botoes-download {
+    padding: 50px 0;
+  }
 }
 
 @media screen and (max-width: 600px) {
-    .download h1 {
-        font-size: 20px;
-    }
+  .download h1 {
+    font-size: 20px;
+  }
 
-    .imagem-download img {
-        width: 240px;
-        height: auto;
-    }
+  .imagem-download img {
+    width: 240px;
+    height: auto;
+  }
 
-    .botoes-download {
-        padding: 50px 0;
-    }
+  .botoes-download {
+    padding: 50px 0;
+  }
 }
 
 @media screen and (max-width: 545px) {
-    .download h1 {
-        font-size: 18px;
-    }
+  .botoes-download button {
+    font-size: 14px;
+  }
 
-    .imagem-download img {
-        width: 230px;
-        height: auto;
-    }
+  .download h1 {
+    font-size: 18px;
+  }
 
-    .botoes-download {
-        padding: 50px 50px;
-    }
+  .imagem-download img {
+    width: 230px;
+    height: auto;
+  }
 
-    .botoes-download button {
-        font-size: 14px;
-    }
+  .botoes-download {
+    padding: 50px 50px;
+  }
+
 }
 
 @media screen and (max-width: 500px) {
-    .botoes-download {
-        padding: 50px 60px;
-    }
+  .botoes-download button {
+    font-size: 14px;
+  }
 
-    .botoes-download button {
-        font-size: 14px;
-    }
+  .botoes-download {
+    padding: 50px 60px;
+  }
+
 }
 
 @media screen and (max-width: 480px) {
-    .download h1 {
-        padding: 40px 10px;
-    }
+  .download h1 {
+    padding: 40px 10px;
+  }
 
-    .conteudo-download p {
-        width: fit-content;
-    }
+  .conteudo-download p {
+    width: fit-content;
+  }
 
-    .botoes-download button {
-        font-size: 15px;
-    }
+  .botoes-download button {
+    font-size: 15px;
+  }
 }
 
 @media screen and (max-width: 400px) {
-    .conteudo-download {
-        padding: 0 50px;
-    }
+  .conteudo-download {
+    padding: 0 50px;
+  }
 }
