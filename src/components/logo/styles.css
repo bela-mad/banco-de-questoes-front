@@ -1,0 +1,13 @@
+.system-logo {
+  display: block;
+  width: 217px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .system-logo {
+    width: 180px;
+  }
+}

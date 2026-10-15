@@ -15,12 +15,15 @@ body {
     font-family: 'Poppins', sans-serif !important;
 }
 
-select {
+:where(.admin-page, .submission-state) :is(button, input, select, textarea) {
+    font: inherit;
+}
+
+select:where(:not(.admin-page select)) {
     border-radius: 5px;
     width: 140px;
     height: 1.8rem;
     margin-top: 0.5rem;
     background-color: #ffffff;
     padding: 3px 5px;
-    font: bold;
 }
