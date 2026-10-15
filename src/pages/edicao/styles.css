@@ -6,16 +6,37 @@
   align-items: center;
 }
 
-.edicao h1 {
-  font-size: 30px;
-  padding: 70px 0;
+.edicao .lista-questoes {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
 }
 
-.edicao #aviso {
-  width: 800px;
-  color: #C53737;
-  padding-bottom: 20px;
-  font-size: 19px;
+.edicao .lista-questoes>li:first-child .card-questao {
+  margin-top: 0;
+}
+
+.edicao-header {
+  width: 940px;
+  margin: 48px auto 32px;
+}
+
+.edicao-header h1 {
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 26px;
+  line-height: 1.35;
+  color: #382d26;
+}
+
+.edicao-header p {
+  max-width: 100%;
+  margin: 0 auto;
+  color: #77695f;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
 }
 
 .botoes-edicao {
@@ -97,21 +118,22 @@
 }
 
 @media screen and (max-width: 1050px) {
+  .edicao-header {
+    width: 80vw;
+  }
+
   .card-questao {
     width: 80vw;
   }
 }
 
 @media screen and (max-width: 900px) {
-  .edicao h1 {
-    font-size: 25px;
-    padding: 50px 0 30px 0;
+  .edicao-header {
+    margin-top: 36px;
   }
 
-  .edicao #aviso {
-    width: 85%;
-    font-size: 17px;
-    padding: 10px 10px;
+  .edicao-header h1 {
+    font-size: 24px;
   }
 
   .botoes-edicao {
@@ -133,12 +155,12 @@
 }
 
 @media screen and (max-width: 600px) {
-  .edicao h1 {
+  .edicao-header h1 {
     font-size: 22px;
   }
 
-  .edicao #aviso {
-    font-size: 16px;
+  .edicao-header p {
+    font-size: 15px;
   }
 
   .botoes-edicao {
@@ -171,10 +193,10 @@
     font-size: 15px;
   }
 
-  .linha1 img,
+  .linha1 svg,
   .linha1 button {
-    height: 24px;
-    width: 24px;
+    height: 30px;
+    width: 30px;
     margin-right: 0;
   }
 }

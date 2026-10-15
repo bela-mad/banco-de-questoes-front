@@ -1,3 +1,5 @@
+import { parseStoredQuestions } from '../../services/list-storage';
+import { ImagePreview } from '../../components/ImagePreview';
 import './styles.css';
 import axios from "axios";
 import { useEffect, useState } from 'react';
@@ -9,238 +11,242 @@ import { saveAs } from 'file-saver';
 const API_URL = import.meta.env.VITE_API_URL;
 
 const scrollToTop = () => {
-    window.scrollTo({
-        top: 0,
-        behavior: 'instant'
-    })
+  window.scrollTo({
+    top: 0,
+    behavior: 'instant'
+  })
 }
 
 const sanitizarNomeArquivo = (nome) => {
-    if (!nome) return 'arquivo_download';
-    return String(nome).replace(/[^a-zA-Z0-9.\-_]/g, '_');
+  if (!nome) return 'arquivo_download';
+  return String(nome).replace(/[^a-zA-Z0-9.\-_]/g, '_');
 };
 
 export const Visualizacao = () => {
-    const navigate = useNavigate();
-    const [questoes, setQuestoes] = useState([]);
-    const [formatosSelecionados, setFormatosSelecionados] = useState([]);
-    const [comGabarito, setComGabarito] = useState(false);
-    const [isGerando, setIsGerando] = useState(false);
-    const [mensagemErro, setMensagemErro] = useState("");
+  const navigate = useNavigate();
+  const [questoes, setQuestoes] = useState([]);
+  const [formatosSelecionados, setFormatosSelecionados] = useState([]);
+  const [comGabarito, setComGabarito] = useState(false);
+  const [isGerando, setIsGerando] = useState(false);
+  const [mensagemErro, setMensagemErro] = useState("");
 
-    useEffect(() => {
-        scrollToTop();
+  useEffect(() => {
+    scrollToTop();
 
-        const questoesSalvas = localStorage.getItem('questoesFiltradas');
-        const formatosSalvos = localStorage.getItem('formatosSelecionados');
-        const gabarito = localStorage.getItem('comGabarito');
+    const questoesSalvas = localStorage.getItem('questoesFiltradas');
+    const formatosSalvos = localStorage.getItem('formatosSelecionados');
+    const gabarito = localStorage.getItem('comGabarito');
 
-        // Validação: se não houver dados ou se a string for "undefined", redireciona
-        if (!questoesSalvas || questoesSalvas === "undefined") {
-            navigate('/montesualista');
-            return;
-        }
-
-        try {
-            const parsedQuestoes = JSON.parse(questoesSalvas);
-            setQuestoes(parsedQuestoes);
-            setFormatosSelecionados(formatosSalvos && formatosSalvos !== "undefined" ? JSON.parse(formatosSalvos) : []);
-            setComGabarito(gabarito === 'true' || gabarito === true);
-        } catch (error) {
-            console.error("Erro ao processar JSON:", error);
-            navigate('/montesualista');
-        }
-    }, [navigate]);
-
-    const montarUrlApiSegura = (caminhoOuUrl) => {
-        if (!caminhoOuUrl) return null;
-
-        try {
-            const base = new URL(`${API_URL.replace(/\/$/, '')}/`);
-            const valor = String(caminhoOuUrl).trim();
-            const url = /^https?:\/\//i.test(valor)
-                ? new URL(valor)
-                : new URL(valor.replace(/^\/+/, ''), base);
-
-            if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
-            if (url.origin !== base.origin) return null;
-
-            return url;
-        } catch {
-            return null;
-        }
-    };
-
-    const obterSrcImagemSeguro = (caminho) => {
-
-        if (!caminho || typeof caminho !== 'string') return "";
-
-        let path = caminho.trim().replace(/\\/g, '/');
-
-        path = path.split('?')[0].split('#')[0];
-
-        if (path.startsWith('http://') || path.startsWith('https://')) {
-            try {
-                path = new URL(path).pathname;
-            } catch {
-                return "";
-            }
-        }
-
-        if (!path.startsWith('/')) path = `/${path}`;
-        path = path.replace(/\/{2,}/g, '/');
-
-        if (!path.startsWith('/imagens/questoes/')) return "";
-        if (path.includes('..')) return "";
-
-        const lower = path.toLowerCase();
-        if (lower.includes('%2e') || lower.includes('%2f') || lower.includes('%5c')) return "";
-
-        const regexSeguro = /^\/imagens\/questoes\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:png|jpe?g|gif|webp)$/i;
-
-        if (!regexSeguro.test(path)) return "";
-
-        return `${API_URL.replace(/\/$/, '')}${path}`;
-    };
-
-    const renderConteudo = (conteudo) => {
-        if (conteudo.tipo_conteudo === 'texto') {
-            return <p>{conteudo.texto}</p>;
-        } else if (conteudo.tipo_conteudo === 'imagem') {
-            return (
-                <>
-                    <img
-                        src={obterSrcImagemSeguro(conteudo.caminho)}
-                        alt={conteudo.descricao || 'Imagem da questão'}
-                        style={{ maxWidth: '100%', marginTop: '8px' }}
-                    />
-                    <br />
-                </>
-            );
-        }
-        return null;
-    };
-
-    async function baixarArquivos(urlsParam) {
-        const urls = urlsParam || JSON.parse(localStorage.getItem('downloadUrls') || '{}');
-        const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
-
-        await Promise.all(Object.entries(urls).map(async ([formato, url]) => {
-            try {
-                const urlFinal = montarUrlApiSegura(url);
-                if (!urlFinal) throw new Error('URL de download inválida');
-
-                const response = await fetch(urlFinal.href);
-                if (!response.ok) throw new Error('Erro ao buscar arquivo');
-
-                const blob = await response.blob();
-                const extensao = formato.replace('.', '');
-                const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${extensao}`);
-
-                saveAs(blob, nomeSeguro);
-
-            } catch (err) {
-                console.error(`Erro ao baixar arquivo ${formato}:`, err);
-                throw err;
-            }
-        }));
+    // Validação: se não houver dados ou se a string for "undefined", redireciona
+    if (!questoesSalvas || questoesSalvas === "undefined") {
+      navigate('/montesualista');
+      return;
     }
 
-    const handleGerarLista = async () => {
-        if (isGerando) return;
+    try {
+      const parsedQuestoes = parseStoredQuestions(questoesSalvas);
+      setQuestoes(parsedQuestoes);
+      const formats = formatosSalvos && formatosSalvos !== 'undefined' ? JSON.parse(formatosSalvos) : [];
+      if (!Array.isArray(formats) || !formats.length || formats.some(value => !['.pdf', '.docx', 'pdf', 'docx'].includes(value))) throw new Error('Formatos inválidos.');
+      setFormatosSelecionados(formats);
+      setComGabarito(gabarito === 'true' || gabarito === true);
+    } catch (error) {
+      console.error("Erro ao processar JSON:", error);
+      navigate('/montesualista');
+    }
+  }, [navigate]);
 
-        setMensagemErro("");
-        setIsGerando(true);
+  const montarUrlApiSegura = (caminhoOuUrl) => {
+    if (!caminhoOuUrl) return null;
 
-        try {
-            let nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+    try {
+      const base = new URL(`${API_URL.replace(/\/$/, '')}/`);
+      const valor = String(caminhoOuUrl).trim();
+      const url = /^https?:\/\//i.test(valor)
+        ? new URL(valor)
+        : new URL(valor.replace(/^\/+/, ''), base);
 
-            if (!questoes.length || !formatosSelecionados.length) {
-                setMensagemErro("Não há questões ou formatos suficientes para gerar a lista. Volte para montar a lista e tente novamente.");
-                return;
-            }
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
+      if (url.origin !== base.origin) return null;
 
-            const listaData = {
-                nomeLista: nomeDaLista,
-                questoes: questoes,
-                comGabarito: comGabarito,
-                formatos: formatosSelecionados.map(f => f.replace('.', ''))
-            };
+      return url;
+    } catch {
+      return null;
+    }
+  };
 
-            localStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
+  const obterSrcImagemSeguro = (caminho) => {
 
-            if (listaData.formatos.length === 1) {
-                const formato = listaData.formatos[0];
-                const response = await axios.post(
-                    `${API_URL}/gera-lista`,
-                    listaData,
-                    { responseType: 'blob' }
-                );
+    if (!caminho || typeof caminho !== 'string') return "";
 
-                const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${formato}`);
+    let path = caminho.trim().replace(/\\/g, '/');
 
-                saveAs(response.data, nomeSeguro);
-                localStorage.removeItem('downloadUrls');
+    path = path.split('?')[0].split('#')[0];
 
-                navigate('/download');
-            } else {
-                const response = await axios.post(`${API_URL}/gera-lista`, listaData);
-                // console.log('Resposta múltiplos formatos:', response.data);
-                if (response.data.downloadUrls) {
-                    localStorage.setItem('downloadUrls', JSON.stringify(response.data.downloadUrls));
-                    await baixarArquivos(response.data.downloadUrls);
-                    navigate('/download');
-                } else if (response.data && (response.data.pdf || response.data.docx)) {
-                    localStorage.setItem('downloadUrls', JSON.stringify(response.data));
-                    await baixarArquivos(response.data);
-                    navigate('/download');
-                } else {
-                    console.error('downloadUrls não encontrado na resposta:', response.data);
-                    setMensagemErro("Não foi possível receber os links de download. Tente gerar a lista novamente.");
-                }
-            }
-        } catch (error) {
-            console.error('Erro ao gerar lista:', error);
-            setMensagemErro("Não foi possível gerar a lista. Verifique sua conexão e tente novamente.");
-        } finally {
-            setIsGerando(false);
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      try {
+        path = new URL(path).pathname;
+      } catch {
+        return "";
+      }
+    }
+
+    if (!path.startsWith('/')) path = `/${path}`;
+    path = path.replace(/\/{2,}/g, '/');
+
+    if (!path.startsWith('/imagens/questoes/')) return "";
+    if (path.includes('..')) return "";
+
+    const lower = path.toLowerCase();
+    if (lower.includes('%2e') || lower.includes('%2f') || lower.includes('%5c')) return "";
+
+    const regexSeguro = /^\/imagens\/questoes\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:png|jpe?g|gif|webp)$/i;
+
+    if (!regexSeguro.test(path)) return "";
+
+    return `${API_URL.replace(/\/$/, '')}${path}`;
+  };
+
+  const renderConteudo = (conteudo) => {
+    if (conteudo.tipo_conteudo === 'texto') {
+      return <p>{conteudo.texto}</p>;
+    } else if (conteudo.tipo_conteudo === 'imagem') {
+      return (
+        <>
+          <ImagePreview
+            src={obterSrcImagemSeguro(conteudo.caminho)}
+            alt={conteudo.descricao || 'Imagem da questão'}
+          />
+          <br />
+        </>
+      );
+    }
+    return null;
+  };
+
+  async function baixarArquivos(urlsParam) {
+    const urls = urlsParam || JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+    const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+
+    await Promise.all(Object.entries(urls).map(async ([formato, url]) => {
+      try {
+        const urlFinal = montarUrlApiSegura(url);
+        if (!urlFinal) throw new Error('URL de download inválida');
+
+        const response = await fetch(urlFinal.href);
+        if (!response.ok) throw new Error('Erro ao buscar arquivo');
+
+        const blob = await response.blob();
+        const extensao = formato.replace('.', '');
+        const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${extensao}`);
+
+        saveAs(blob, nomeSeguro);
+
+      } catch (err) {
+        console.error(`Erro ao baixar arquivo ${formato}:`, err);
+        throw err;
+      }
+    }));
+  }
+
+  const handleGerarLista = async () => {
+    if (isGerando) return;
+
+    setMensagemErro("");
+    setIsGerando(true);
+
+    try {
+      let nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+
+      if (!questoes.length || !formatosSelecionados.length) {
+        setMensagemErro("Não há questões ou formatos suficientes para gerar a lista. Volte para montar a lista e tente novamente.");
+        return;
+      }
+
+      const listaData = {
+        nomeLista: nomeDaLista,
+        questoes: questoes,
+        comGabarito: comGabarito,
+        formatos: formatosSelecionados.map(f => f.replace('.', ''))
+      };
+
+      localStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
+
+      if (listaData.formatos.length === 1) {
+        const formato = listaData.formatos[0];
+        const response = await axios.post(
+          `${API_URL}/gera-lista`,
+          listaData,
+          { responseType: 'blob' }
+        );
+
+        const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${formato}`);
+
+        saveAs(response.data, nomeSeguro);
+        localStorage.removeItem('downloadUrls');
+
+        navigate('/download');
+      } else {
+        const response = await axios.post(`${API_URL}/gera-lista`, listaData);
+        // console.log('Resposta múltiplos formatos:', response.data);
+        if (response.data.downloadUrls) {
+          localStorage.setItem('downloadUrls', JSON.stringify(response.data.downloadUrls));
+          await baixarArquivos(response.data.downloadUrls);
+          navigate('/download');
+        } else if (response.data && (response.data.pdf || response.data.docx)) {
+          localStorage.setItem('downloadUrls', JSON.stringify(response.data));
+          await baixarArquivos(response.data);
+          navigate('/download');
+        } else {
+          console.error('downloadUrls não encontrado na resposta:', response.data);
+          setMensagemErro("Não foi possível receber os links de download. Tente gerar a lista novamente.");
         }
-    };
+      }
+    } catch (error) {
+      console.error('Erro ao gerar lista:', error);
+      setMensagemErro("Não foi possível gerar a lista. Verifique sua conexão e tente novamente.");
+    } finally {
+      setIsGerando(false);
+    }
+  };
 
-    return (
-        <div className="visualizacao">
-            <NavbarSimples />
-            <h1>Lista de Questões</h1>
-            {mensagemErro && <p className="mensagem-erro" role="alert">{mensagemErro}</p>}
-            <div className='questoes'>
-                <ul>
-                    {questoes
-                        .map((questao, idx) => (
-                            <li key={questao.id ?? idx}>
-                                <span className="numero-questao">{idx + 1}.</span>
-                                <div className="conteudos-questao">
-                                    {[...(questao.conteudos_questoes || [])]
-                                        .sort((a, b) => a.ordem - b.ordem)
-                                        .map((conteudo, cidx) => (
-                                            <div key={conteudo.id ?? cidx}>
-                                                {renderConteudo(conteudo)}
-                                            </div>
-                                        ))}
-                                </div>
-                            </li>
-                        ))}
-                </ul>
-            </div>
-            <button
-                type='button'
-                id='button-visu'
-                onClick={handleGerarLista}
-                disabled={isGerando}
-                aria-busy={isGerando}
-            >
-                {isGerando ? 'Gerando lista...' : 'Gerar lista'}
-            </button>
-            <Footer />
-        </div>
-    );
+  return (
+    <div className="visualizacao">
+      <NavbarSimples />
+      <header className="visualizacao-header">
+        <h1>Prévia da lista de questões</h1>
+        <p>Confira o conteúdo e a ordem das questões antes de baixar sua lista. Quando estiver tudo certo, clique em “Gerar lista” para receber os arquivos nos formatos escolhidos.</p>
+      </header>
+      {mensagemErro && <p className="mensagem-erro" role="alert">{mensagemErro}</p>}
+      <div className='questoes'>
+        <ul>
+          {questoes
+            .map((questao, idx) => (
+              <li key={questao.id ?? idx}>
+                <span className="numero-questao">{idx + 1}.</span>
+                <div className="conteudos-questao">
+                  {[...(questao.conteudos_questoes || [])]
+                    .sort((a, b) => a.ordem - b.ordem)
+                    .map((conteudo, cidx) => (
+                      <div key={conteudo.id ?? cidx}>
+                        {renderConteudo(conteudo)}
+                      </div>
+                    ))}
+                </div>
+              </li>
+            ))}
+        </ul>
+      </div>
+      <button
+        type='button'
+        id='button-visu'
+        onClick={handleGerarLista}
+        disabled={isGerando}
+        aria-busy={isGerando}
+      >
+        {isGerando ? 'Gerando lista...' : 'Gerar lista'}
+      </button>
+      <Footer />
+    </div>
+  );
 };

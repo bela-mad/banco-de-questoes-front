@@ -57,6 +57,9 @@
 }
 
 .linha1 button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   position: relative;
   margin-left: auto;
   margin-right: 10px;
@@ -64,7 +67,20 @@
   width: 30px;
   background-color: #ffffff;
   border: none;
+  border-radius: 6px;
+  padding: 0;
+  color: #382d26;
   cursor: pointer;
+}
+
+.linha1 button:hover {
+  color: #a33125;
+  background-color: #fff0ed;
+}
+
+.linha1 button:focus-visible {
+  outline: 2px solid #a33125;
+  outline-offset: 3px;
 }
 
 .balao-confirmacao {
