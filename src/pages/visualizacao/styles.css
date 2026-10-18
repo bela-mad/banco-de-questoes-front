@@ -196,3 +196,70 @@
     --preview-max-height: 260px;
   }
 }
+
+.visualizacao .generation-notice-dialog {
+  box-sizing: border-box;
+  width: min(500px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #e1bc71;
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: 0 20px 60px #30251e30;
+}
+
+.visualizacao .generation-notice-dialog::backdrop {
+  background: #211b2a66;
+}
+
+.visualizacao .generation-notice-dialog h2 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  line-height: 1.35;
+  text-align: center;
+  color: #443522;
+}
+
+.visualizacao .generation-notice-dialog p {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  text-align: justify;
+  color: #715631;
+}
+
+.visualizacao .generation-notice-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.visualizacao .generation-notice-actions button {
+  padding: 10px 18px;
+  border: 1px solid #c9bba4;
+  border-radius: 8px;
+  background: transparent;
+  color: #715631;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.visualizacao .generation-notice-actions .generation-notice-confirm {
+  border-color: #d48a59;
+  background: #e5996a;
+  color: #24170f;
+}
+
+.visualizacao .generation-notice-actions button:focus-visible {
+  outline: 2px solid #7649d5;
+  outline-offset: 3px;
+}
+
+.visualizacao .generation-notice-actions button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

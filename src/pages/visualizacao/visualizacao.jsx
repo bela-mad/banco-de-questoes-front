@@ -2,7 +2,7 @@ import { parseStoredQuestions } from '../../services/list-storage';
 import { ImagePreview } from '../../components/ImagePreview';
 import './styles.css';
 import axios from "axios";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Footer } from "../../components/footer/footer";
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples";
@@ -29,6 +29,15 @@ export const Visualizacao = () => {
   const [comGabarito, setComGabarito] = useState(false);
   const [isGerando, setIsGerando] = useState(false);
   const [mensagemErro, setMensagemErro] = useState("");
+  const [mostrarAvisoGeracao, setMostrarAvisoGeracao] = useState(false);
+  const avisoGeracaoRef = useRef(null);
+
+  useEffect(() => {
+    if (!mostrarAvisoGeracao) return;
+    const dialog = avisoGeracaoRef.current;
+    dialog.showModal();
+    return () => { if (dialog.open) dialog.close(); };
+  }, [mostrarAvisoGeracao]);
 
   useEffect(() => {
     scrollToTop();
@@ -149,9 +158,12 @@ export const Visualizacao = () => {
     }));
   }
 
-  const handleGerarLista = async () => {
+  const handleGerarLista = async (confirmado = false) => {
     if (isGerando) return;
-
+    if (questoes.length >= 50 && confirmado !== true) {
+      setMostrarAvisoGeracao(true);
+      return;
+    }
     setMensagemErro("");
     setIsGerando(true);
 
@@ -165,7 +177,7 @@ export const Visualizacao = () => {
 
       const listaData = {
         nomeLista: nomeDaLista,
-        questoes: questoes,
+        questoes: questoes.map(questao => questao.id),
         comGabarito: comGabarito,
         formatos: formatosSelecionados.map(f => f.replace('.', ''))
       };
@@ -204,7 +216,11 @@ export const Visualizacao = () => {
       }
     } catch (error) {
       console.error('Erro ao gerar lista:', error);
-      setMensagemErro("Não foi possível gerar a lista. Verifique sua conexão e tente novamente.");
+      let detalhe = error.response?.data;
+      if (detalhe instanceof Blob) {
+        try { detalhe = JSON.parse(await detalhe.text()); } catch { detalhe = null; }
+      }
+      setMensagemErro(detalhe?.error || detalhe?.mensagem || "Não foi possível gerar a lista. Verifique sua conexão e tente novamente.");
     } finally {
       setIsGerando(false);
     }
@@ -237,10 +253,21 @@ export const Visualizacao = () => {
             ))}
         </ul>
       </div>
+      {mostrarAvisoGeracao && (
+        <dialog ref={avisoGeracaoRef} className="generation-notice-dialog" aria-labelledby="generation-notice-title" aria-describedby="generation-notice-description" aria-busy={isGerando} onCancel={event => { event.preventDefault(); if (!isGerando) setMostrarAvisoGeracao(false); }}>
+          <h2 id="generation-notice-title">Uma lista maior precisa de mais tempo</h2>
+          <p id="generation-notice-description">Você selecionou {questoes.length} questões, a geração da lista pode levar mais tempo. Mantenha esta página aberta enquanto preparamos o arquivo.</p>
+          {mensagemErro && <p role="alert">{mensagemErro}</p>}
+          <div className="generation-notice-actions">
+            <button type="button" disabled={isGerando} onClick={() => setMostrarAvisoGeracao(false)}>Voltar</button>
+            <button type="button" disabled={isGerando} className="generation-notice-confirm" onClick={() => handleGerarLista(true)}>{isGerando ? 'Gerando lista…' : 'Gerar lista'}</button>
+          </div>
+        </dialog>
+      )}
       <button
         type='button'
         id='button-visu'
-        onClick={handleGerarLista}
+        onClick={() => handleGerarLista()}
         disabled={isGerando}
         aria-busy={isGerando}
       >

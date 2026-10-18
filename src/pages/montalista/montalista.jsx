@@ -74,13 +74,21 @@ export const MonteSuaLista = () => {
     formato: false
   });
   const [mensagemFeedback, setMensagemFeedback] = useState("");
+  const [mostrarAvisoIndisponiveis, setMostrarAvisoIndisponiveis] = useState(false);
   const [isCarregandoQuestoes, setIsCarregandoQuestoes] = useState(false);
-  const inputRef = useRef(null);
   const assuntosRef = useRef(null);
   const dificuldadeRef = useRef(null);
   const tipoQuestaoRef = useRef(null);
   const quantidadeRef = useRef(null);
   const formatoRef = useRef(null);
+  const avisoIndisponiveisRef = useRef(null);
+
+  useEffect(() => {
+    if (!mostrarAvisoIndisponiveis) return;
+    const dialog = avisoIndisponiveisRef.current;
+    dialog.showModal();
+    return () => { if (dialog.open) dialog.close(); };
+  }, [mostrarAvisoIndisponiveis]);
 
   const navigate = useNavigate();
 
@@ -106,6 +114,35 @@ export const MonteSuaLista = () => {
   const hasFilters = Object.values(availabilityFilters).some(value => Array.isArray(value) ? value.length > 0 : value);
   const numQuestoes = hasFilters ? availability?.total ?? 0 : 0;
 
+  useEffect(() => {
+    setMostrarAvisoIndisponiveis(false);
+  }, [availabilityFilters]);
+
+  useEffect(() => {
+    if (availability !== null) {
+      setQuantidadeQuestoes(value => Math.min(value, numQuestoes));
+    }
+  }, [availability, numQuestoes]);
+
+  const selecionarMaterias = (selecionar) => {
+    const materias = {};
+    const assuntos = {};
+    const subassuntos = {};
+    for (const materia of materiasData) {
+      const marcar = selecionar && !unavailable('materias', materia.id);
+      materias[materia.id] = marcar;
+      for (const assunto of assuntosData[materia.id] || []) {
+        assuntos[assunto.id] = marcar && !unavailable('assuntos', assunto.id);
+        for (const sub of subassuntosData[assunto.id] || []) {
+          subassuntos[sub.id] = assuntos[assunto.id] && !unavailable('subassuntos', sub.id);
+        }
+      }
+    }
+    setMateriasSelecionadas(materias);
+    setAssuntosSelecionados(assuntos);
+    setSubassuntosSelecionados(subassuntos);
+  };
+
   const scrollToFirstError = (erros) => {
     const campos = [
       ['assuntos', assuntosRef],
@@ -130,9 +167,29 @@ export const MonteSuaLista = () => {
   };
 
   // Função que filtra as questões de acordo com as opções selecionadas
-  const handleFilterQuestions = async (event) => {
-    event.preventDefault();
+  const continuarSemIndisponiveis = () => {
+    const filtrosRevisados = Object.fromEntries(Object.entries(availabilityFilters).map(([grupo, valores]) => [
+      grupo,
+      Array.isArray(valores) ? valores.filter(valor => !unavailable(grupo, valor)) : valores,
+    ]));
+    const selecao = valores => Object.fromEntries(valores.map(valor => [valor, true]));
+    setMateriasSelecionadas(selecao(filtrosRevisados.materias));
+    setAssuntosSelecionados(selecao(filtrosRevisados.assuntos));
+    setSubassuntosSelecionados(selecao(filtrosRevisados.subassuntos));
+    setDificuldades(selecao(filtrosRevisados.nivel_dificuldade));
+    setTiposQuestao(selecao(filtrosRevisados.tipo_resposta));
+    setFontesSelecionadas(selecao(filtrosRevisados.fonte));
+    setMostrarAvisoIndisponiveis(false);
+    handleFilterQuestions(null, filtrosRevisados);
+  };
+
+  const handleFilterQuestions = async (event, filtrosRevisados = null) => {
+    if (isCarregandoQuestoes) return;
+    event?.preventDefault();
     setMensagemFeedback("");
+    setMostrarAvisoIndisponiveis(!filtrosRevisados && Boolean(hasUnavailableSelections));
+    const selecoes = filtrosRevisados || availabilityFilters;
+    const totalDisponivel = filtrosRevisados ? listAvailability(availableQuestions, filtrosRevisados).total : numQuestoes;
     const novosErros = {
       assuntos: false,
       dificuldade: false,
@@ -143,15 +200,16 @@ export const MonteSuaLista = () => {
 
     // Validações
     const assuntosSelecionadosArray = [
-      ...extrairSelecionados(materiasSelecionadas),
-      ...extrairSelecionados(assuntosSelecionados),
-      ...extrairSelecionados(subassuntosSelecionados)
+      ...selecoes.materias,
+      ...selecoes.assuntos,
+      ...selecoes.subassuntos
     ];
-    const dificuldadesSelecionadas = extrairSelecionados(dificuldades);
-    const tiposQuestaoSelecionados = extrairSelecionados(tiposQuestao);
+    const dificuldadesSelecionadas = selecoes.nivel_dificuldade;
+    const tiposQuestaoSelecionados = selecoes.tipo_resposta;
 
-    // Garante que a quantidade seja lida do inputRef, se existir
-    let quantidade = inputRef.current ? parseInt(inputRef.current.value, 10) : quantidadeQuestoes;
+    // Usar o mesmo valor controlado pelo limite disponível nos filtros
+    const quantidade = filtrosRevisados ? Math.min(quantidadeQuestoes, totalDisponivel) : quantidadeQuestoes;
+    if (filtrosRevisados) setQuantidadeQuestoes(quantidade);
 
     if (assuntosSelecionadosArray.length === 0) {
       novosErros.assuntos = true;
@@ -165,7 +223,7 @@ export const MonteSuaLista = () => {
       novosErros.tipoQuestao = true;
     }
 
-    if (!quantidade || isNaN(quantidade) || quantidade <= 0) {
+    if (!Number.isSafeInteger(quantidade) || quantidade <= 0 || quantidade > totalDisponivel) {
       novosErros.quantidade = true;
     }
 
@@ -180,15 +238,19 @@ export const MonteSuaLista = () => {
       return;
     }
 
+    if (!filtrosRevisados && hasUnavailableSelections) {
+      return;
+    }
+
     setErrors(novosErros);
 
-    const fontesSelecionadasArray = extrairSelecionados(fontesSelecionadas);
+    const fontesSelecionadasArray = selecoes.fonte;
     const filtros = {
-      materias: extrairSelecionados(materiasSelecionadas),
-      assuntos: extrairSelecionados(assuntosSelecionados),
-      subassuntos: extrairSelecionados(subassuntosSelecionados),
-      tipo_resposta: extrairSelecionados(tiposQuestao) || null,
-      nivel_dificuldade: extrairSelecionados(dificuldades) || null,
+      materias: selecoes.materias,
+      assuntos: selecoes.assuntos,
+      subassuntos: selecoes.subassuntos,
+      tipo_resposta: selecoes.tipo_resposta,
+      nivel_dificuldade: selecoes.nivel_dificuldade,
       comGabarito: comGabarito,
       semImagem: semImagem,
       quantidade: quantidade
@@ -209,20 +271,33 @@ export const MonteSuaLista = () => {
         return;
       }
 
-      // Salva as informações
-      const questoesSerializadas = JSON.stringify(questoesFiltradas);
+      if (questoesFiltradas.length !== quantidade) {
+        setMensagemFeedback(`Você solicitou ${quantidade} questões, mas o servidor retornou ${questoesFiltradas.length}. Atualize a disponibilidade e tente novamente. Se continuar, o backend precisa ser atualizado para usar o limite dos filtros.`);
+        await getFontesData();
+        return;
+      }
+
+      // Edição e prévia precisam apenas do ID e do enunciado, o servidor busca o gabarito
+      localStorage.removeItem('ultimaListaGerada');
+      localStorage.removeItem('downloadUrls');
+      localStorage.removeItem('respostas');
+      const questoesSerializadas = JSON.stringify(questoesFiltradas.map(questao => ({
+        id: questao.id,
+        conteudos_questoes: questao.conteudos_questoes,
+      })));
       localStorage.setItem('questoesFiltradas', questoesSerializadas);
       localStorage.setItem('questoesBackup', questoesSerializadas);
       localStorage.setItem('nomeLista', nomeLista);
       localStorage.setItem('comGabarito', comGabarito);
       localStorage.setItem('formatosSelecionados', JSON.stringify(selected));
-      localStorage.setItem('respostas', JSON.stringify(questoesFiltradas.respostas));
 
       console.log("Quantidade de questões = ", quantidade);
       navigate('/edicao');
     } catch (error) {
       console.error("Erro ao filtrar questões: ", error);
-      setMensagemFeedback("Não foi possível conferir as questões. Verifique sua conexão ou tente novamente em alguns instantes.");
+      setMensagemFeedback(error.name === 'QuotaExceededError'
+        ? 'Esta lista excedeu o espaço disponível no navegador. Reduza a quantidade ou divida a lista usando os filtros.'
+        : "Não foi possível conferir as questões. Verifique sua conexão ou tente novamente em alguns instantes.");
     } finally {
       setIsCarregandoQuestoes(false);
     }
@@ -530,7 +605,7 @@ export const MonteSuaLista = () => {
   };
 
   const handleIncrement = () => {
-    setQuantidadeQuestoes(qtd => Math.min(20, qtd + 1));
+    setQuantidadeQuestoes(qtd => Math.min(numQuestoes, qtd + 1));
   };
 
 
@@ -549,7 +624,6 @@ export const MonteSuaLista = () => {
         )}
         <div className="form">
           {availabilityError && <p className="filter-availability-warning" role="status">Não foi possível atualizar a disponibilidade das questões. <button type="button" onClick={getFontesData}>Tentar novamente</button></p>}
-          {hasUnavailableSelections && <p className="filter-availability-warning" role="status">Algumas opções selecionadas estão sem questões disponíveis. Desmarque-as ou ajuste os outros filtros.</p>}
           <label htmlFor='nome-lista'>Nome da lista</label>
           <input
             id='nome-lista'
@@ -561,7 +635,13 @@ export const MonteSuaLista = () => {
             ref={assuntosRef}
             className={`assuntos ${errors.assuntos ? 'campo-com-erro' : ''}`}
           >
-            <label id='assuntos-label'>Assuntos</label>
+            <div className="assuntos-heading">
+              <label id='assuntos-label'>Matérias</label>
+              <div className="materias-selection-actions">
+                <button type="button" aria-label="Selecionar todas as matérias disponíveis" disabled={availableQuestions === null || materiasData.some(materia => !assuntosData[materia.id]) || Object.values(assuntosData).flat().some(assunto => !subassuntosData[assunto.id])} onClick={() => selecionarMaterias(true)}>Selecionar todas</button>
+                <button type="button" aria-label="Limpar seleção de matérias" onClick={() => selecionarMaterias(false)}>Limpar seleção</button>
+              </div>
+            </div>
             {errors.assuntos && <span id="assuntos-error" className="error-message">Selecione pelo menos um assunto</span>}
             <div id="conteudo">
               {materiasData && materiasData.map((materia, materiaIndex) => (
@@ -787,7 +867,7 @@ export const MonteSuaLista = () => {
               className={`qtd-questoes ${errors.quantidade ? 'campo-com-erro' : ''}`}
             >
               <label htmlFor='qtd-questoes'>Quantidade de questões</label>
-              <p>Limite de 20 questões por lista</p>
+              <p>Até {numQuestoes} questões disponíveis nos filtros atuais.</p>
               <div className="number-input">
                 <div className="input-number">
                   <input
@@ -795,20 +875,28 @@ export const MonteSuaLista = () => {
                     type="number"
                     value={quantidadeQuestoes}
                     min={0}
-                    max={20}
+                    max={numQuestoes}
                     step={1}
                     aria-invalid={errors.quantidade}
-                    aria-describedby={errors.quantidade ? 'quantidade-error' : undefined}
-                    onChange={e => setQuantidadeQuestoes(Number(e.target.value))}
+                    aria-describedby={[quantidadeQuestoes >= 50 ? 'quantidade-help' : '', errors.quantidade ? 'quantidade-error' : ''].filter(Boolean).join(' ') || undefined}
+                    onChange={e => {
+                      const value = Number(e.target.value);
+                      setQuantidadeQuestoes(Number.isFinite(value) ? Math.min(numQuestoes, Math.max(0, value)) : 0);
+                    }}
                   />
                 </div>
                 <div className="buttons">
                   <button type="button" aria-label="Diminuir quantidade de questões" onClick={handleDecrement}>-</button>
                   <div className="separator" />
-                  <button type="button" aria-label="Aumentar quantidade de questões" onClick={handleIncrement}>+</button>
+                  <button type="button" aria-label="Aumentar quantidade de questões" disabled={quantidadeQuestoes >= numQuestoes} onClick={handleIncrement}>+</button>
                 </div>
               </div>
-              {errors.quantidade && <span id="quantidade-error" className="error-message">Selecione a quantidade de questões</span>}
+              {errors.quantidade && <span id="quantidade-error" className="error-message">Informe um número inteiro de 1 a {numQuestoes}.</span>}
+              {quantidadeQuestoes >= 50 && (
+                <p id="quantidade-help" className="quantidade-help" role="status">
+                  Com 50 questões ou mais, a geração pode demorar mais, especialmente com imagens e gabarito.
+                </p>
+              )}
             </div>
             <ul id="opcoes">
               <li>
@@ -864,6 +952,22 @@ export const MonteSuaLista = () => {
               </button>
             </div>
           </div>
+          {mostrarAvisoIndisponiveis && (
+            <dialog
+              ref={avisoIndisponiveisRef}
+              className="filter-warning-dialog"
+              aria-labelledby="filter-warning-title"
+              aria-describedby="filter-warning-description"
+              onCancel={event => { event.preventDefault(); setMostrarAvisoIndisponiveis(false); }}
+            >
+              <h2 id="filter-warning-title">Alguns filtros estão sem questões</h2>
+              <p id="filter-warning-description">Algumas opções selecionadas não têm questões disponíveis. Revise os filtros ou continue removendo essas opções automaticamente.</p>
+              <div className="filter-warning-actions">
+                <button type="button" className="filter-warning-back" onClick={() => setMostrarAvisoIndisponiveis(false)}>Revisar filtros</button>
+                <button type="button" disabled={isCarregandoQuestoes} onClick={continuarSemIndisponiveis}>Continuar sem essas opções</button>
+              </div>
+            </dialog>
+          )}
           <button
             type="submit"
             onClick={handleFilterQuestions}

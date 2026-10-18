@@ -26,7 +26,7 @@ const data = {
     },
     { // 6
       title: "Existe um limite de questões por lista?",
-      content: "Sim, o limite atual é de 20 questões por lista."
+      content: "Você pode selecionar até o total de questões disponíveis nos filtros escolhidos. Listas maiores, principalmente com imagens e gabarito, podem levar mais tempo para serem geradas."
     },
     { // 7
       title: "O site salva as listas que eu crio?",

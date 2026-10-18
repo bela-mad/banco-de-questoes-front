@@ -47,6 +47,149 @@
   line-height: 1.6;
 }
 
+.monte-lista .assuntos-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-bottom: 12px;
+}
+
+.monte-lista .assuntos-heading>label {
+  margin: 0;
+}
+
+.monte-lista .materias-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.monte-lista .materias-selection-actions button {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #bba7df;
+  border-radius: 6px;
+  background: transparent;
+  color: #6840bd;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.monte-lista .materias-selection-actions button:last-child {
+  color: #65616c;
+  border-color: #bcb7c5;
+}
+
+.monte-lista .materias-selection-actions button:hover:not(:disabled) {
+  background: #f3eefb;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.monte-lista .materias-selection-actions button:focus-visible {
+  outline: 2px solid #7649d5;
+  outline-offset: 2px;
+}
+
+.monte-lista .materias-selection-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.monte-lista .qtd-questoes .quantidade-help {
+  margin: 10px auto 0;
+  max-width: 44ch;
+  padding: 12px 16px;
+  border: 1px solid #e1bc71;
+  border-radius: 10px;
+  background: #fffaf0;
+  color: #785820;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.monte-lista .formato-lista.campo-com-erro {
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+.monte-lista .filter-warning-dialog {
+  box-sizing: border-box;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  overflow: auto;
+  margin: auto;
+  padding: 28px;
+  border: 1px solid #e1bc71;
+  border-radius: 16px;
+  background: #fffaf0;
+  box-shadow: 0 20px 60px #30251e30;
+}
+
+.monte-lista .filter-warning-dialog::backdrop {
+  background: #211b2a66;
+}
+
+.monte-lista .filter-warning-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #443522;
+}
+
+.monte-lista .filter-warning-dialog p {
+  margin: 0 0 24px;
+  color: #715631;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.monte-lista .filter-warning-dialog button {
+  display: block;
+  margin-left: auto;
+  padding: 10px 18px;
+  border: 1px solid #d48a59;
+  border-radius: 8px;
+  background: #e5996a;
+  color: #24170f;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.monte-lista .filter-warning-dialog button:focus-visible {
+  outline: 2px solid #7649d5;
+  outline-offset: 3px;
+}
+
+.monte-lista .filter-warning-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.monte-lista .filter-warning-actions button {
+  margin: 0;
+}
+
+.monte-lista .filter-warning-actions .filter-warning-back {
+  background: transparent;
+  border-color: #c9bba4;
+  color: #715631;
+}
+
 .monte-lista .filter-availability-warning {
   margin: 0 0 18px;
   padding: 12px 16px;

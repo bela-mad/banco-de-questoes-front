@@ -21,7 +21,7 @@ export const ImagePreview = ({ src, alt = 'Imagem da questão', className = '', 
   if (failedSource === src) return <p className="image-load-error" role="status">Não foi possível carregar a imagem. Verifique a conexão ou reabra a página para renovar o acesso.</p>;
   return <>
     <button type="button" className="image-preview-trigger" style={previewStyle} aria-label={`Ampliar: ${alt}`} title="Clique para ampliar" onClick={() => setOpen(true)}>
-      <img src={src} alt={alt} className={className} style={style} onLoad={({ currentTarget }) => {
+      <img src={src} alt={alt} loading="lazy" decoding="async" className={className} style={style} onLoad={({ currentTarget }) => {
         if (currentTarget.naturalWidth && currentTarget.naturalHeight) {
           setDimensions({ src, width: currentTarget.naturalWidth, height: currentTarget.naturalHeight });
         }
