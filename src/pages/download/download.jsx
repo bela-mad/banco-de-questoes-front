@@ -2,6 +2,8 @@ import { NavbarSimples } from "../../components/navbar-simples/navbar-simples"
 import imagem from "../../assets/jovens-no-computador.png"
 import { Footer } from "../../components/footer/footer"
 import { Link } from 'react-router-dom';
+import { ListRecovery } from '../../components/ListRecovery';
+import { parseStoredQuestions } from '../../services/list-storage';
 import { useEffect, useState } from "react";
 import { saveAs } from 'file-saver';
 import axios from 'axios';
@@ -17,6 +19,7 @@ const scrollToTop = () => {
 }
 
 export const Download = () => {
+  const [storageError, setStorageError] = useState(false);
 
   const [errorPopUp, setErrorPopUp] = useState(false);
   const [temDownloadsSalvos, setTemDownloadsSalvos] = useState(false);
@@ -47,7 +50,7 @@ export const Download = () => {
   };
 
   async function baixarArquivosPorUrl(urls) {
-    const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+    const nomeDaLista = sessionStorage.getItem('nomeLista') || "Lista de Exercicios";
 
     await Promise.all(Object.entries(urls).map(async ([formato, url]) => {
       try {
@@ -77,7 +80,7 @@ export const Download = () => {
     setIsBaixando(true);
 
     try {
-      const listaSalva = JSON.parse(localStorage.getItem('ultimaListaGerada') || 'null');
+      const listaSalva = JSON.parse(sessionStorage.getItem('ultimaListaGerada') || 'null');
 
       if (listaSalva?.formatos?.length === 1) {
         const formato = listaSalva.formatos[0];
@@ -99,12 +102,12 @@ export const Download = () => {
           throw new Error('Links de download não encontrados');
         }
 
-        localStorage.setItem('downloadUrls', JSON.stringify(urlsGeradas));
+        sessionStorage.setItem('downloadUrls', JSON.stringify(urlsGeradas));
         await baixarArquivosPorUrl(urlsGeradas);
         return;
       }
 
-      const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
+      const urls = JSON.parse(sessionStorage.getItem('downloadUrls') || '{}');
       if (Object.keys(urls).length === 0) throw new Error('Download não encontrado');
       await baixarArquivosPorUrl(urls);
     } catch (err) {
@@ -118,11 +121,20 @@ export const Download = () => {
   useEffect(() => {
     scrollToTop();
     try {
-      const urls = JSON.parse(localStorage.getItem('downloadUrls') || '{}');
-      const listaSalva = JSON.parse(localStorage.getItem('ultimaListaGerada') || 'null');
-      setTemDownloadsSalvos(Boolean(urls && typeof urls === 'object' && Object.keys(urls).length) || Boolean(Array.isArray(listaSalva?.formatos) && listaSalva.formatos.length));
-    } catch { setTemDownloadsSalvos(false); }
+      const listaSalva = JSON.parse(sessionStorage.getItem('ultimaListaGerada') || 'null');
+      const questoes = parseStoredQuestions(sessionStorage.getItem('questoesFiltradas'));
+      if (!Array.isArray(listaSalva?.formatos) || !listaSalva.formatos.length
+        || listaSalva.formatos.some(formato => !['pdf', 'docx'].includes(formato))
+        || !Array.isArray(listaSalva.questoes) || listaSalva.questoes.length !== questoes.length
+        || listaSalva.questoes.some((id, index) => String(id) !== String(questoes[index].id))) {
+        throw new Error('Nenhuma geração concluída para esta lista.');
+      }
+      setTemDownloadsSalvos(true);
+    } catch { setStorageError(true); }
   }, []);
+
+  if (storageError) return <ListRecovery />;
+  if (!temDownloadsSalvos) return null;
 
   return (
     <div className="download">

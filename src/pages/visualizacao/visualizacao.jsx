@@ -1,4 +1,5 @@
 import { parseStoredQuestions } from '../../services/list-storage';
+import { ListRecovery } from '../../components/ListRecovery';
 import { ImagePreview } from '../../components/ImagePreview';
 import './styles.css';
 import axios from "axios";
@@ -25,6 +26,7 @@ const sanitizarNomeArquivo = (nome) => {
 export const Visualizacao = () => {
   const navigate = useNavigate();
   const [questoes, setQuestoes] = useState([]);
+  const [storageError, setStorageError] = useState(false);
   const [formatosSelecionados, setFormatosSelecionados] = useState([]);
   const [comGabarito, setComGabarito] = useState(false);
   const [isGerando, setIsGerando] = useState(false);
@@ -42,17 +44,11 @@ export const Visualizacao = () => {
   useEffect(() => {
     scrollToTop();
 
-    const questoesSalvas = localStorage.getItem('questoesFiltradas');
-    const formatosSalvos = localStorage.getItem('formatosSelecionados');
-    const gabarito = localStorage.getItem('comGabarito');
-
-    // Validação: se não houver dados ou se a string for "undefined", redireciona
-    if (!questoesSalvas || questoesSalvas === "undefined") {
-      navigate('/montesualista');
-      return;
-    }
-
     try {
+      const questoesSalvas = sessionStorage.getItem('questoesFiltradas');
+      const formatosSalvos = sessionStorage.getItem('formatosSelecionados');
+      const gabarito = sessionStorage.getItem('comGabarito');
+
       const parsedQuestoes = parseStoredQuestions(questoesSalvas);
       setQuestoes(parsedQuestoes);
       const formats = formatosSalvos && formatosSalvos !== 'undefined' ? JSON.parse(formatosSalvos) : [];
@@ -61,9 +57,9 @@ export const Visualizacao = () => {
       setComGabarito(gabarito === 'true' || gabarito === true);
     } catch (error) {
       console.error("Erro ao processar JSON:", error);
-      navigate('/montesualista');
+      setStorageError(true);
     }
-  }, [navigate]);
+  }, []);
 
   const montarUrlApiSegura = (caminhoOuUrl) => {
     if (!caminhoOuUrl) return null;
@@ -134,8 +130,8 @@ export const Visualizacao = () => {
   };
 
   async function baixarArquivos(urlsParam) {
-    const urls = urlsParam || JSON.parse(localStorage.getItem('downloadUrls') || '{}');
-    const nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+    const urls = urlsParam || JSON.parse(sessionStorage.getItem('downloadUrls') || '{}');
+    const nomeDaLista = sessionStorage.getItem('nomeLista') || "Lista de Exercicios";
 
     await Promise.all(Object.entries(urls).map(async ([formato, url]) => {
       try {
@@ -168,7 +164,7 @@ export const Visualizacao = () => {
     setIsGerando(true);
 
     try {
-      let nomeDaLista = localStorage.getItem('nomeLista') || "Lista de Exercicios";
+      let nomeDaLista = sessionStorage.getItem('nomeLista') || "Lista de Exercicios";
 
       if (!questoes.length || !formatosSelecionados.length) {
         setMensagemErro("Não há questões ou formatos suficientes para gerar a lista. Volte para montar a lista e tente novamente.");
@@ -182,7 +178,8 @@ export const Visualizacao = () => {
         formatos: formatosSelecionados.map(f => f.replace('.', ''))
       };
 
-      localStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
+      sessionStorage.removeItem('ultimaListaGerada');
+      sessionStorage.removeItem('downloadUrls');
 
       if (listaData.formatos.length === 1) {
         const formato = listaData.formatos[0];
@@ -195,19 +192,22 @@ export const Visualizacao = () => {
         const nomeSeguro = sanitizarNomeArquivo(`${nomeDaLista}.${formato}`);
 
         saveAs(response.data, nomeSeguro);
-        localStorage.removeItem('downloadUrls');
+        sessionStorage.removeItem('downloadUrls');
 
+        sessionStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
         navigate('/download');
       } else {
         const response = await axios.post(`${API_URL}/gera-lista`, listaData);
         // console.log('Resposta múltiplos formatos:', response.data);
         if (response.data.downloadUrls) {
-          localStorage.setItem('downloadUrls', JSON.stringify(response.data.downloadUrls));
+          sessionStorage.setItem('downloadUrls', JSON.stringify(response.data.downloadUrls));
           await baixarArquivos(response.data.downloadUrls);
+          sessionStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
           navigate('/download');
         } else if (response.data && (response.data.pdf || response.data.docx)) {
-          localStorage.setItem('downloadUrls', JSON.stringify(response.data));
+          sessionStorage.setItem('downloadUrls', JSON.stringify(response.data));
           await baixarArquivos(response.data);
+          sessionStorage.setItem('ultimaListaGerada', JSON.stringify(listaData));
           navigate('/download');
         } else {
           console.error('downloadUrls não encontrado na resposta:', response.data);
@@ -225,6 +225,9 @@ export const Visualizacao = () => {
       setIsGerando(false);
     }
   };
+
+  if (storageError) return <ListRecovery />;
+  if (!questoes.length || !formatosSelecionados.length) return null;
 
   return (
     <div className="visualizacao">

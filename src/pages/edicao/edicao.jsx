@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { ListRecovery } from '../../components/ListRecovery';
 import { parseStoredQuestions } from '../../services/list-storage';
 import { ConfirmationDialog } from '../admin/components/ConfirmationDialog';
 import { NavbarSimples } from "../../components/navbar-simples/navbar-simples";
@@ -25,11 +25,11 @@ export const Edicao = () => {
 
   useEffect(() => {
     scrollToTop();
-    // Recuperar questões do localStorage
+    // Recuperar questões do sessionStorage
     try {
-      const questoesSalvas = localStorage.getItem('questoesFiltradas');
+      const questoesSalvas = sessionStorage.getItem('questoesFiltradas');
       setCardsInfo(parseStoredQuestions(questoesSalvas));
-      const backupSalvo = localStorage.getItem('questoesBackup');
+      const backupSalvo = sessionStorage.getItem('questoesBackup');
       try { questoesOriginaisRef.current = JSON.stringify(parseStoredQuestions(backupSalvo)); }
       catch { questoesOriginaisRef.current = questoesSalvas; }
     } catch { setStorageError(true); }
@@ -52,7 +52,9 @@ export const Edicao = () => {
     try {
       const novasQuestoes = cardsInfo.filter((card) => card.id !== id);
       setCardsInfo(novasQuestoes);
-      localStorage.setItem('questoesFiltradas', JSON.stringify(novasQuestoes));
+      sessionStorage.setItem('questoesFiltradas', JSON.stringify(novasQuestoes));
+      sessionStorage.removeItem('ultimaListaGerada');
+      sessionStorage.removeItem('downloadUrls');
       return true;
     } catch (error) {
       console.error("Erro ao excluir questão:", error);
@@ -62,14 +64,21 @@ export const Edicao = () => {
 
   // Função que descarta as alterações feitas na lista
   const descartarAlteracoes = () => {
-    const backup = questoesOriginaisRef.current || localStorage.getItem('questoesBackup');
+    const backup = questoesOriginaisRef.current || sessionStorage.getItem('questoesBackup');
     if (backup) {
-      try { const items = parseStoredQuestions(backup); localStorage.setItem('questoesFiltradas', JSON.stringify(items)); setCardsInfo(items); }
+      try {
+        const items = parseStoredQuestions(backup);
+        sessionStorage.setItem('questoesFiltradas', JSON.stringify(items));
+        sessionStorage.removeItem('ultimaListaGerada');
+        sessionStorage.removeItem('downloadUrls');
+        setCardsInfo(items);
+      }
       catch { setStorageError(true); }
     }
   }
 
-  if (storageError) return <div className="edicao"><NavbarSimples /><main className="list-recovery"><h1>Lista indisponível</h1><p>Não foi possível recuperar a lista salva neste navegador. Monte uma nova lista para continuar.</p><Link to="/montesualista">Montar uma nova lista</Link></main><Footer /></div>;
+  if (storageError) return <ListRecovery />;
+  if (!cardsInfo.length) return null;
   return (
     <div className="edicao">
       <NavbarSimples />

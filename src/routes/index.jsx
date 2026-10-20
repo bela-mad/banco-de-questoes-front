@@ -1,10 +1,9 @@
-import { createBrowserRouter, createRoutesFromElements, RouterProvider, Outlet, Route } from 'react-router-dom'
+import { createBrowserRouter, createRoutesFromElements, RouterProvider, Outlet, Route, Navigate } from 'react-router-dom'
 import { Home } from '../pages/home/home'
 import { MonteSuaLista } from '../pages/montalista/montalista'
 import { Edicao } from '../pages/edicao/edicao'
 import { Visualizacao } from '../pages/visualizacao/visualizacao'
 import { Download } from '../pages/download/download'
-import { Erro } from '../pages/erro/erro'
 import { AdminLayout } from '../pages/admin/components/AdminLayout'
 import { LoginAdmin } from '../pages/admin/login/LoginAdmin'
 import { DashboardAdmin } from '../pages/admin/dashboard/DashboardAdmin'
@@ -34,7 +33,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path='/edicao' exact element={<Edicao />} />
     <Route path='/visualizacao' exact element={<Visualizacao />} />
     <Route path='/download' exact element={<Download />} />
-    <Route path='/erro' exact element={<Erro />} />
+    <Route path='*' element={<Navigate to='/' replace />} />
   </Route>
 ));
 

@@ -1,0 +1,82 @@
+.list-recovery-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.list-recovery-content {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+}
+
+.list-recovery-page .list-recovery {
+  width: min(560px, 100%);
+  margin: 0;
+  padding: 32px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.list-recovery-page .list-recovery h1 {
+  margin: 0 0 24px;
+  color: #382d26;
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.list-recovery-page .list-recovery p {
+  margin: 0;
+  color: #77695f;
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.list-recovery-page .list-recovery a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  max-width: 100%;
+  margin-top: 36px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: #E5996A;
+  box-shadow: 3px 3px 3px #a5a5a5;
+  color: #000;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.list-recovery-page .list-recovery a:hover {
+  background-color: #df8c59;
+}
+
+.list-recovery-page .list-recovery a:focus-visible {
+  outline: 2px solid #452615;
+  outline-offset: 4px;
+}
+
+@media screen and (max-width: 480px) {
+  .list-recovery-page .list-recovery {
+    padding: 28px 20px;
+  }
+
+  .list-recovery-page .list-recovery h1 {
+    font-size: 22px;
+  }
+
+  .list-recovery-page .list-recovery a {
+    font-size: 16px;
+  }
+}
+
+.list-recovery-page > footer {
+  flex-shrink: 0;
+  min-height: auto !important;
+}

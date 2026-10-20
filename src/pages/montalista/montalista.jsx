@@ -278,18 +278,18 @@ export const MonteSuaLista = () => {
       }
 
       // Edição e prévia precisam apenas do ID e do enunciado, o servidor busca o gabarito
-      localStorage.removeItem('ultimaListaGerada');
-      localStorage.removeItem('downloadUrls');
-      localStorage.removeItem('respostas');
+      sessionStorage.removeItem('ultimaListaGerada');
+      sessionStorage.removeItem('downloadUrls');
+      sessionStorage.removeItem('respostas');
       const questoesSerializadas = JSON.stringify(questoesFiltradas.map(questao => ({
         id: questao.id,
         conteudos_questoes: questao.conteudos_questoes,
       })));
-      localStorage.setItem('questoesFiltradas', questoesSerializadas);
-      localStorage.setItem('questoesBackup', questoesSerializadas);
-      localStorage.setItem('nomeLista', nomeLista);
-      localStorage.setItem('comGabarito', comGabarito);
-      localStorage.setItem('formatosSelecionados', JSON.stringify(selected));
+      sessionStorage.setItem('questoesFiltradas', questoesSerializadas);
+      sessionStorage.setItem('questoesBackup', questoesSerializadas);
+      sessionStorage.setItem('nomeLista', nomeLista);
+      sessionStorage.setItem('comGabarito', comGabarito);
+      sessionStorage.setItem('formatosSelecionados', JSON.stringify(selected));
 
       console.log("Quantidade de questões = ", quantidade);
       navigate('/edicao');
