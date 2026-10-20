@@ -254,7 +254,9 @@
 }
 
 @keyframes submission-spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -262,6 +264,7 @@
         animation: none;
     }
 }
+
 .submission-fields {
     border: 0;
     padding: 0;
@@ -269,71 +272,358 @@
     min-width: 0;
 }
 
-.submission-error-state { box-sizing: border-box; background: radial-gradient(ellipse at 50% 42%, #fff0e5 0%, #fcfaf8 65%); }
-.submission-error-card { box-sizing: border-box; width: min(420px, 100%); position: relative; overflow: hidden; padding: 32px 28px 26px; border: 1px solid #eadbd0; border-radius: 20px; background: linear-gradient(160deg, #fffaf6, #fff 45%); box-shadow: 0 16px 42px #51352310, 0 2px 6px #51352305; }
-.submission-error-card h1 { margin: 0 0 18px; color: #382d26; font-size: 20px; line-height: 1.4; }
-.submission-error-message { margin: 0; padding: 14px 16px; border: 1px solid #f1d9d5; border-left: 3px solid #d98b76; border-radius: 10px; background: #fff6f4; color: #963c32; font-size: 14px; line-height: 1.65; }
-.submission-error-actions { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 22px; }
-.submission-error-actions button { min-height: 42px; padding: 10px 18px; border: 1px solid #f3a06d; border-radius: 9px; background: linear-gradient(180deg, #ffba90, #ffa76f); color: #452615; box-shadow: 0 3px 8px #c76c2b18; font: inherit; font-size: 14px; font-weight: 600; transition: background-color 150ms ease, box-shadow 150ms ease; }
-.submission-error-actions button:hover { background: #ffa56f; }
-.submission-error-actions a { padding: 10px 16px; border: 1px solid #e8ded7; border-radius: 9px; background: #fff; color: #77695f; font-size: 13px; font-weight: 500; text-decoration: none; }
-.submission-error-actions :is(a, button):focus-visible { outline: 2px solid #a95828; outline-offset: 3px; }
+.submission-error-state {
+    box-sizing: border-box;
+    background: radial-gradient(ellipse at 50% 42%, #fff0e5 0%, #fcfaf8 65%);
+}
+
+.submission-error-card {
+    box-sizing: border-box;
+    width: min(420px, 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 32px 28px 26px;
+    border: 1px solid #eadbd0;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #fffaf6, #fff 45%);
+    box-shadow: 0 16px 42px #51352310, 0 2px 6px #51352305;
+}
+
+.submission-error-card h1 {
+    margin: 0 0 18px;
+    color: #382d26;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
+.submission-error-message {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid #f1d9d5;
+    border-left: 3px solid #d98b76;
+    border-radius: 10px;
+    background: #fff6f4;
+    color: #963c32;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.submission-error-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.submission-error-actions button {
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 1px solid #f3a06d;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #ffba90, #ffa76f);
+    color: #452615;
+    box-shadow: 0 3px 8px #c76c2b18;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.submission-error-actions button:hover {
+    background: #ffa56f;
+}
+
+.submission-error-actions a {
+    padding: 10px 16px;
+    border: 1px solid #e8ded7;
+    border-radius: 9px;
+    background: #fff;
+    color: #77695f;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.submission-error-actions :is(a, button):focus-visible {
+    outline: 2px solid #a95828;
+    outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
-    .submission-error-state { padding: 20px; }
-    .submission-error-card { padding: 24px 18px; }
-    .submission-error-card h1 { font-size: 18px; }
+    .submission-error-state {
+        padding: 20px;
+    }
+
+    .submission-error-card {
+        padding: 24px 18px;
+    }
+
+    .submission-error-card h1 {
+        font-size: 18px;
+    }
 }
 
 
-.submission-error-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #ed9761, #ffc7a4, #ed9761); }
-.submission-error-actions a:hover { background: #fcf5ef; border-color: #d9beab; }
-.submission-error-actions button:hover { background: #ffa56f; box-shadow: 0 4px 12px #c76c2b28; }
+.submission-error-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ed9761, #ffc7a4, #ed9761);
+}
 
-.submission-error-brand { display: flex; justify-content: center; margin: 0 0 24px; padding-bottom: 22px; border-bottom: 1px solid #eee5de; }
-.submission-error-brand .system-logo { width: 180px; max-width: 100%; }
-.submission-error-card { padding-top: 28px; }
-.submission-error-card h1 { margin-bottom: 12px; font-size: 19px; }
-.submission-error-message { padding: 0; border: 0; background: transparent; color: #77695f; font-size: 14px; line-height: 1.65; }
-.submission-error-actions { margin-top: 24px; }
+.submission-error-actions a:hover {
+    background: #fcf5ef;
+    border-color: #d9beab;
+}
+
+.submission-error-actions button:hover {
+    background: #ffa56f;
+    box-shadow: 0 4px 12px #c76c2b28;
+}
+
+.submission-error-brand {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eee5de;
+}
+
+.submission-error-brand .system-logo {
+    width: 180px;
+    max-width: 100%;
+}
+
+.submission-error-card {
+    padding-top: 28px;
+}
+
+.submission-error-card h1 {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.submission-error-message {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #77695f;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.submission-error-actions {
+    margin-top: 24px;
+}
+
 @media (max-width: 600px) {
-    .submission-error-brand { margin-bottom: 20px; padding-bottom: 18px; }
-    .submission-error-brand .system-logo { width: 160px; }
-    .submission-error-card h1 { font-size: 18px; }
+    .submission-error-brand {
+        margin-bottom: 20px;
+        padding-bottom: 18px;
+    }
+
+    .submission-error-brand .system-logo {
+        width: 160px;
+    }
+
+    .submission-error-card h1 {
+        font-size: 18px;
+    }
 }
 
 
-.submission-classification-field { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.submission-classification-field > label { margin: 0; }
-
-.submission-page .submission-main:has(.submission-intro) > h1 { margin-bottom: 12px; }
-.submission-intro { max-width: 680px; margin: 0 auto 30px; color: #77695f; font-size: 14px; line-height: 1.65; text-align: center; }
-
-.correction-page .submission-main > h1 { font-size: 24px; line-height: 1.4; margin-bottom: 12px; }
-.correction-page .submission-intro { max-width: 660px; margin-bottom: 26px; }
-.correction-instructions { padding: 18px 20px; margin: 0 0 30px; border: 1px solid #efd8c7; border-left: 4px solid #e5996a; border-radius: 12px; background: #fff8f2; }
-.correction-page .correction-instructions h2 { margin: 0 0 10px; font-size: 16px; line-height: 1.4; color: #61412c; }
-.correction-instructions p { margin: 0; color: #655449; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
-.correction-page .submission-grid { gap: 22px 24px; }
-.correction-page .content-editor { margin: 30px 0; }
-.correction-page .submission-main > form > .submission-fields > h2 { margin: 28px 0 12px; font-size: 20px; }
-@media (max-width: 600px) {
-    .correction-page .submission-main > h1 { font-size: 22px; }
-    .correction-instructions { padding: 16px; margin-bottom: 24px; }
-    .correction-page .submission-grid { gap: 18px; }
+.submission-classification-field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
 }
 
-.submission-form-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
-.submission-form-actions .submit-question { width: auto; min-width: 180px; min-height: 44px; margin: 0; padding: 10px 18px; }
-.submission-reset { min-height: 44px; padding: 10px 18px; border: 1px solid #d9d1cb; border-radius: 9px; background: #fff; color: #65594f; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
-.submission-reset:hover:not(:disabled) { background: #f7f1ec; }
-.submission-page .review-confirm-dialog h2 { margin: 0 0 18px; font-size: 18px; line-height: 1.4; }
-.submission-page .review-confirm-actions button { display: inline-block; min-height: 40px; background: #fff; border-color: #ddd5ce; color: #65594f; font-size: 13px; }
-.submission-page .review-confirm-actions .confirm-reject { background: #ffe8e5; border-color: #efbbb5; color: #963c32; }
-.submission-page .review-confirm-actions .confirm-reject:hover { background: #ffd5cf; }
-@media (max-width: 600px) {
-    .submission-form-actions > button { flex: 1 1 100%; }
+.submission-classification-field>label {
+    margin: 0;
 }
 
-.submission-content-required { max-width: 620px; margin: 12px auto 0; color: #77695f; font-size: 13px; line-height: 1.6; text-align: center; }
+.submission-page .submission-main:has(.submission-intro)>h1 {
+    margin-bottom: 12px;
+}
 
-.submission-page .submission-main { padding-bottom: 48px; }
+.submission-intro {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    color: #77695f;
+    font-size: 14px;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.correction-page .submission-main>h1 {
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.correction-page .submission-intro {
+    max-width: 660px;
+    margin-bottom: 26px;
+}
+
+.correction-instructions {
+    padding: 18px 20px;
+    margin: 0 0 30px;
+    border: 1px solid #efd8c7;
+    border-left: 4px solid #e5996a;
+    border-radius: 12px;
+    background: #fff8f2;
+}
+
+.correction-page .correction-instructions h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #61412c;
+}
+
+.correction-instructions p {
+    margin: 0;
+    color: #655449;
+    font-size: 14px;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+.correction-page .submission-grid {
+    gap: 22px 24px;
+}
+
+.correction-page .content-editor {
+    margin: 30px 0;
+}
+
+.correction-page .submission-main>form>.submission-fields>h2 {
+    margin: 28px 0 12px;
+    font-size: 20px;
+}
+
+@media (max-width: 600px) {
+    .correction-page .submission-main>h1 {
+        font-size: 22px;
+    }
+
+    .correction-instructions {
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+
+    .correction-page .submission-grid {
+        gap: 18px;
+    }
+}
+
+.submission-form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 28px 0 0;
+}
+
+.submission-page .submission-form-actions>button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 180px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px #51352318;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.submission-page .submission-form-actions .submission-reset {
+    border-color: #d9d1cb;
+    background: #f7f1ec;
+    color: #65594f;
+}
+
+.submission-page .submission-form-actions>button:focus-visible {
+    outline: 2px solid #85461f;
+    outline-offset: 3px;
+}
+
+.submission-page .submission-form-actions>button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.submission-reset {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid #d9d1cb;
+    border-radius: 9px;
+    background: #fff;
+    color: #65594f;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.submission-reset:hover:not(:disabled) {
+    background: #f7f1ec;
+}
+
+.submission-page .review-confirm-dialog h2 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.submission-page .review-confirm-actions button {
+    display: inline-block;
+    min-height: 40px;
+    background: #fff;
+    border-color: #ddd5ce;
+    color: #65594f;
+    font-size: 13px;
+}
+
+.submission-page .review-confirm-actions .confirm-reject {
+    background: #ffe8e5;
+    border-color: #efbbb5;
+    color: #963c32;
+}
+
+.submission-page .review-confirm-actions .confirm-reject:hover {
+    background: #ffd5cf;
+}
+
+@media (max-width: 600px) {
+    .submission-form-actions>button {
+        flex: 1 1 100%;
+    }
+}
+
+.submission-content-required {
+    max-width: 620px;
+    margin: 12px auto 0;
+    color: #77695f;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.submission-page .submission-main {
+    padding-bottom: 48px;
+}

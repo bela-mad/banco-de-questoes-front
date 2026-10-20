@@ -14,7 +14,6 @@ export const adminApi = {
   questions: (search = '') => api.get('/admin/questoes', { params: { busca: search || undefined } }).then(({ data }) => data),
   question: (id) => api.get(`/admin/questoes/${id}`).then(({ data }) => data),
   updateQuestion: (id, payload) => api.put(`/admin/questoes/${id}`, payload).then(({ data }) => data),
-  setQuestionActive: (id, ativo) => api.patch(`/admin/questoes/${id}/status`, { ativo }).then(({ data }) => data),
+  setQuestionActive: (id, ativo, confirmarSemelhantes = false) => api.patch(`/admin/questoes/${id}/status`, { ativo, confirmarSemelhantes }).then(({ data }) => data),
   report: (ids) => api.get('/admin/relatorio', { params: { ids: ids.join(',') }, responseType: 'blob' }).then(({ data }) => data),
 };
-

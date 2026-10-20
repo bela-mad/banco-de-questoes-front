@@ -19,25 +19,29 @@ export const ManageQuestions = () => {
   const [error, setError] = useState('');
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
   const [statusTarget, setStatusTarget] = useState(null);
+  const [similarWarning, setSimilarWarning] = useState(null);
   const [message, setMessage] = useState(location.state?.message || '');
   const request = useRequest(useCallback(() => adminApi.questions(), []));
   const navigate = useNavigate();
   const filtered = request.data?.questoes.filter(question => matchesQuestion(question, query, question.ativo === false ? 'Editar Ativar' : 'Editar Desativar', 'activity'));
   const data = filtered && { questoes: filtered, total: filtered.length, ativas: filtered.filter(q => q.ativo).length, inativas: filtered.filter(q => !q.ativo).length, comImagem: filtered.filter(q => q.temImagem).length };
 
-  const handleStatusChange = async (question) => {
+  const handleStatusChange = async (question, confirmarSemelhantes = false) => {
     if (isUpdatingStatus) return;
     const ativo = question.ativo === false;
     setStatusTarget(null);
+    setSimilarWarning(null);
     setMessage('');
     setError('');
     setIsUpdatingStatus(true);
     try {
-      await adminApi.setQuestionActive(question.id, ativo);
+      await adminApi.setQuestionActive(question.id, ativo, confirmarSemelhantes);
       await request.reload();
       setMessage(ativo ? 'Questão ativada. Ela voltará a participar de novas listas.' : 'Questão desativada. Ela não participará de novas listas.');
     } catch (err) {
-      setError(getErrorMessage(err));
+      if (err.response?.data?.codigo === 'QUESTOES_SEMELHANTES') {
+        setSimilarWarning({ question, semelhantes: err.response.data.semelhantes });
+      } else setError(getErrorMessage(err));
     } finally {
       setIsUpdatingStatus(false);
     }
@@ -54,6 +58,21 @@ export const ManageQuestions = () => {
     <>
       <h1>Gerenciar questões</h1>
       {message && <p className="form-success" role="status">{message}</p>}
+      {similarWarning && <ConfirmationDialog
+        title="Existem questões ativas semelhantes"
+        description="Compare os enunciados antes de continuar. Se forem duplicatas, mantenha apenas uma ativa. Se houver diferenças relevantes, você pode ativar esta questão também."
+        confirmLabel="Ativar mesmo assim"
+        confirmTone="approve"
+        onCancel={() => setSimilarWarning(null)}
+        onConfirm={() => handleStatusChange(similarWarning.question, true)}
+      >
+        <ul className="similar-activation-list">
+          {similarWarning.semelhantes.map(item => <li key={item.id}>
+            <a href={`/admin/questoes/${item.id}/editar`} target="_blank" rel="noreferrer">Questão #{item.codigo} — Ativa</a>
+
+          </li>)}
+        </ul>
+      </ConfirmationDialog>}
       {statusTarget && <ConfirmationDialog
         title={statusTarget.ativo === false ? 'Ativar questão?' : 'Desativar questão?'}
         description={statusTarget.ativo === false ? 'Ela voltará a aparecer no acervo e poderá ser incluída em novas listas.' : 'Ela deixará de aparecer em novas listas. Os dados da questão serão mantidos.'}
