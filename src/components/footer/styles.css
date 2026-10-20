@@ -7,21 +7,21 @@ footer {
     background-color: #E5996A;
     width: 100%;
     height: auto;
-    min-height: 100% !important;
     position: relative;
     gap: 90px;
-    padding: 35px 0px;
+    padding: 30px 0px;
 }
 
 .realizacao {
     display: flex;
     flex-direction: column;
     position: relative;
-    gap: 15px;
+    gap: 10px;
     align-items: center;
 }
 
 .realizacao img {
+    width: 72px;
     max-width: 100%;
     height: auto;
 }
@@ -36,7 +36,7 @@ hr {
 .outros {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 16px;
     width: 70%;
     max-width: 760px;
 }
@@ -62,7 +62,12 @@ hr {
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 20px;
+    gap: 12px;
+}
+
+footer p,
+footer hr {
+    margin: 0;
 }
 
 .info #dev {
@@ -73,7 +78,7 @@ hr {
 @media screen and (max-width: 992px) {
     footer {
         gap: 60px;
-        padding: 30px 15px;
+        padding: 28px 15px;
     }
 
     .lista {
@@ -84,7 +89,7 @@ hr {
 @media screen and (max-width: 768px) {
     footer {
         flex-direction: column;
-        gap: 40px;
+        gap: 24px;
     }
 
     .realizacao {
@@ -106,7 +111,7 @@ hr {
 
 @media screen and (max-width: 480px) {
     footer {
-        padding: 25px 10px;
+        padding: 26px 10px;
     }
 
     .lista {
