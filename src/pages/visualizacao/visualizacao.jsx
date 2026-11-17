@@ -65,7 +65,7 @@ export const Visualizacao = () => {
     if (!caminhoOuUrl) return null;
 
     try {
-      const base = new URL(`${API_URL.replace(/\/$/, '')}/`);
+      const base = new URL(`${API_URL.replace(/\/$/, '')}/`, window.location.origin);
       const valor = String(caminhoOuUrl).trim();
       const url = /^https?:\/\//i.test(valor)
         ? new URL(valor)
